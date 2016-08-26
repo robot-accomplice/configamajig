@@ -19,11 +19,13 @@ import java.io.File;
 
 /**
  *
- * @author Jon
+ * @author Jon Machen
  */
 public interface ConfigEventHandler {
     
     /**
+     * notifies a concrete implementation of the handler that the referenced
+     * watched file was modified
      * 
      * @param f 
      */
