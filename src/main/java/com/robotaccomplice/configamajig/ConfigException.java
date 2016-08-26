@@ -31,10 +31,18 @@ public class ConfigException extends Exception {
     
     /**
      * 
-     * @param message
-     * @param e 
+     * @param t 
      */
-    public ConfigException( String message, Exception e ) {
-        super( message, e );
+    public ConfigException( Throwable t ) {
+        super( t );
+    }
+    
+    /**
+     * 
+     * @param message 
+     * @param t 
+     */
+    public ConfigException( String message, Throwable t ) {
+        super( message, t );
     }
 }
