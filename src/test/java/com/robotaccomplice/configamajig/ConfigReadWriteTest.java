@@ -17,9 +17,6 @@ package com.robotaccomplice.configamajig;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import javax.xml.bind.JAXBException;
 import junit.framework.Test;
 import junit.framework.TestCase;
@@ -30,8 +27,6 @@ import junit.framework.TestSuite;
  * @author jmachen
  */
 public class ConfigReadWriteTest extends TestCase {
-
-    final static Logger LOG = LogManager.getLogger( ConfigReadWriteTest.class );
 
     /**
      * Create the test case
@@ -54,7 +49,7 @@ public class ConfigReadWriteTest extends TestCase {
      * @throws IOException
      * @throws javax.xml.bind.JAXBException
      */
-    public void testJBConfigWriteAndRead() throws IOException, JAXBException {
+    public void testJBConfigWriteAndRead() throws IOException, JAXBException, ConfigException {
         System.out.println( "*** JAXB config file test" );
         File testXml = new File( "test-jb.xml" );
         
@@ -69,7 +64,8 @@ public class ConfigReadWriteTest extends TestCase {
         config.setParity( 0 );
         config.toXmlFile( testXml.getAbsolutePath() );
 
-        ConfigamajigTest config2 = ConfigamajigTest.fromXmlFile(ConfigamajigTest.class, testXml.getAbsolutePath() );
+        ConfigamajigTest config2 = ConfigamajigTest.fromXmlFile( ConfigamajigTest.class, 
+                testXml.getAbsolutePath() );
         
         System.out.println( "*** to file: " );
         System.out.println( config.toString() );

@@ -22,8 +22,6 @@ import java.nio.file.Paths;
 import java.nio.file.StandardWatchEventKinds;
 import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.LogManager;
 
 /**
  *
@@ -32,8 +30,6 @@ import org.apache.logging.log4j.LogManager;
  */
 public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
 
-    private final static Logger LOG = LogManager.getLogger( ConfigFileWatcher.class );
-    
     private final File _f;
     private final ConfigEventHandler _ceh;
 
@@ -62,7 +58,6 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
     @Override
     public void run() {
 
-        LOG.fatal( "Watching config file:  for changes.", _f.getPath() );
         try {
             Path p = Paths.get( _f.getPath() );
             WatchService w = p.getFileSystem().newWatchService();
@@ -75,11 +70,8 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
                     _ceh.configModified( _f );
                 }
             }
-        } catch( IOException ex ) {
-            LOG.fatal( "Encountered an IOException while trying to monitor the config file: " + 
-                    ex.getMessage(), ex );
-        } catch( InterruptedException ex ) {
-            // ignore
+        } catch( IOException | InterruptedException ex ) {
+            throw new RuntimeException( ex );
         }
     }
 }

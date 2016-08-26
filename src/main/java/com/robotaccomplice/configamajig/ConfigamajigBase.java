@@ -20,16 +20,12 @@ import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
 import javax.xml.bind.Marshaller;
 import javax.xml.bind.Unmarshaller;
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.LogManager;
 
 /**
  *
  * @author Jon
  */
 public abstract class ConfigamajigBase {
-    
-    private final static Logger LOG = LogManager.getLogger(ConfigamajigBase.class );
     
     private String _sourceFile;
 
@@ -73,7 +69,6 @@ public abstract class ConfigamajigBase {
      * @throws JAXBException
      */
     public File toXmlFile( String fileName ) throws JAXBException {
-        LOG.fatal( "Saving ConfigSet to file: \"" + fileName + "\"" );
         JAXBContext jc = JAXBContext.newInstance( this.getClass() );
         
         File f = new File( fileName );
