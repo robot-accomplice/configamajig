@@ -86,33 +86,49 @@ public abstract class ConfigamajigBase {
     }
 
     /**
-     *
+     * Will pull the configuration file of the specified class based on a file
+     * path specified as system property "config.file"
+     * 
      * @param <T>
      * @param T
      * @return
+     * @throws com.robotaccomplice.configamajig.ConfigException
      */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T ) {
+    public static <T extends ConfigamajigBase> T fromXmlFile( Class T ) 
+            throws ConfigException {
         if( System.getProperty( "config.file" ) == null ) {
             throw new RuntimeException( "config.file property not specified!" );
         }
         
         return fromXmlFile( T, System.getProperty( "config.file" ) );
     }
+    
+    /**
+     * 
+     * @param <T>
+     * @param T
+     * @param fileName
+     * @return 
+     * @throws com.robotaccomplice.configamajig.ConfigException 
+     */
+    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, String fileName ) 
+            throws ConfigException {
+        return fromXmlFile( T, new File( fileName ) );
+    }
 
     /**
      *
      * @param <T>
      * @param T
-     * @param fileName
+     * @param file
      * @return
+     * @throws com.robotaccomplice.configamajig.ConfigException
      */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, String fileName ) {
-        LOG.fatal( "Loading ConfigSet from file \"{}\" as Class \"{}\"", 
-                fileName, T.getName() );
+    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, 
+            File file ) throws ConfigException {
+        String fileName = file.getAbsolutePath();
         
         try {
-            File file = new File( fileName );
-            
             if( file.exists() && file.canRead() ) {
                 JAXBContext jc = JAXBContext.newInstance( T );
                 Unmarshaller u = jc.createUnmarshaller();
@@ -120,10 +136,10 @@ public abstract class ConfigamajigBase {
                 config.setSourceFile( file.getAbsolutePath() );
                 return config;
             } else {
-                throw new RuntimeException( "Config is null for filename " + fileName );
+                throw new ConfigException( "Config is null for filename " + fileName );
             }
         } catch( JAXBException je ) {
-            throw new RuntimeException( "Unable to load configuration file: \"" + 
+            throw new ConfigException( "Unable to load configuration file: \"" + 
                     fileName + "\" - " + je.getMessage(), je );
         }
     }
