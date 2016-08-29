@@ -27,7 +27,8 @@ import javax.xml.bind.Unmarshaller;
  */
 public abstract class ConfigamajigBase {
     
-    private String _sourceFile;
+    private String _sourceFilename;
+    private File _sourceFile;
 
     /**
      * force concrete implementations to implement their own equals
@@ -50,26 +51,42 @@ public abstract class ConfigamajigBase {
      *
      * @return
      */
-    public String getSourceFile() {
+    public String getSourceFilename() {
+        return _sourceFilename;
+    }
+    
+    /**
+     * 
+     * @return 
+     */
+    public File getSourceFile() {
         return _sourceFile;
     }
 
     /**
      *
-     * @param sourceFile
+     * @param sourceFilename
      */
-    public void setSourceFile( String sourceFile ) {
-        _sourceFile = sourceFile;
+    public void setSourceFilename( String sourceFilename ) {
+        _sourceFilename = sourceFilename;
+    }
+    
+    /**
+     * 
+     * @param file 
+     */
+    public void setSourceFile( File file ) {
+        _sourceFile = file;
     }
 
     /**
      *
-     * @param fileName
+     * @param filename
      * @return
      * @throws com.robotaccomplice.configamajig.ConfigException
      */
-    public File toXmlFile( String fileName ) throws ConfigException {
-        File f = new File( fileName );
+    public File toXmlFile( String filename ) throws ConfigException {
+        File f = new File( filename );
 
         try {
             JAXBContext jc = JAXBContext.newInstance( this.getClass() );
@@ -107,13 +124,13 @@ public abstract class ConfigamajigBase {
      * 
      * @param <T>
      * @param T
-     * @param fileName
+     * @param filename
      * @return 
      * @throws com.robotaccomplice.configamajig.ConfigException 
      */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, String fileName ) 
+    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, String filename ) 
             throws ConfigException {
-        return fromXmlFile( T, new File( fileName ) );
+        return fromXmlFile( T, new File( filename ) );
     }
 
     /**
@@ -126,21 +143,22 @@ public abstract class ConfigamajigBase {
      */
     public static <T extends ConfigamajigBase> T fromXmlFile( Class T, 
             File file ) throws ConfigException {
-        String fileName = file.getAbsolutePath();
+        String filename = file.getAbsolutePath();
         
         try {
             if( file.exists() && file.canRead() ) {
                 JAXBContext jc = JAXBContext.newInstance( T );
                 Unmarshaller u = jc.createUnmarshaller();
                 T config = ( T ) u.unmarshal( file );
-                config.setSourceFile( file.getAbsolutePath() );
+                config.setSourceFilename( file.getAbsolutePath() );
+                config.setSourceFile( file );
                 return config;
             } else {
-                throw new ConfigException( "Config is null for filename " + fileName );
+                throw new ConfigException( "Config is null for filename " + filename );
             }
         } catch( JAXBException je ) {
             throw new ConfigException( "Unable to load configuration file: \"" + 
-                    fileName + "\" - " + je.getMessage(), je );
+                    filename + "\" - " + je.getMessage(), je );
         }
     }
 }

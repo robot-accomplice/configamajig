@@ -49,7 +49,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
      * @param ceh 
      */
     public ConfigFileWatcher( T config, ConfigEventHandler ceh ) {
-        this( new File( config.getSourceFile() ), ceh );
+        this( config.getSourceFile(), ceh );
     }
 
     /**
