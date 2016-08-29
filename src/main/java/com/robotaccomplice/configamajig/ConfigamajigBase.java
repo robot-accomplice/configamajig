@@ -66,16 +66,21 @@ public abstract class ConfigamajigBase {
      *
      * @param fileName
      * @return
-     * @throws JAXBException
+     * @throws com.robotaccomplice.configamajig.ConfigException
      */
-    public File toXmlFile( String fileName ) throws JAXBException {
-        JAXBContext jc = JAXBContext.newInstance( this.getClass() );
-        
+    public File toXmlFile( String fileName ) throws ConfigException {
         File f = new File( fileName );
-        
-        Marshaller m = jc.createMarshaller();
-        m.setProperty( Marshaller.JAXB_FORMATTED_OUTPUT, true );
-        m.marshal( this, f );
+
+        try {
+            JAXBContext jc = JAXBContext.newInstance( this.getClass() );
+
+            Marshaller m = jc.createMarshaller();
+            m.setProperty( Marshaller.JAXB_FORMATTED_OUTPUT, true );
+            m.marshal( this, f );
+        } catch( JAXBException je ) {
+            throw new ConfigException( "Serialization failed due to a JAXB exception: " +
+                    je.getMessage(), je );
+        }
         
         return f;
     }
