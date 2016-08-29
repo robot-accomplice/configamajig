@@ -19,13 +19,12 @@ import java.io.File;
 import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
 import javax.xml.bind.Marshaller;
-import javax.xml.bind.Unmarshaller;
 
 /**
  *
  * @author Jon
  */
-public abstract class ConfigamajigBase {
+public abstract class ConfigamajigBase implements Configamajig {
     
     private String _sourceFilename;
     private File _sourceFile;
@@ -51,6 +50,7 @@ public abstract class ConfigamajigBase {
      *
      * @return
      */
+    @Override
     public String getSourceFilename() {
         return _sourceFilename;
     }
@@ -59,6 +59,7 @@ public abstract class ConfigamajigBase {
      * 
      * @return 
      */
+    @Override
     public File getSourceFile() {
         return _sourceFile;
     }
@@ -67,6 +68,7 @@ public abstract class ConfigamajigBase {
      *
      * @param sourceFilename
      */
+    @Override
     public void setSourceFilename( String sourceFilename ) {
         _sourceFilename = sourceFilename;
     }
@@ -75,6 +77,7 @@ public abstract class ConfigamajigBase {
      * 
      * @param file 
      */
+    @Override
     public void setSourceFile( File file ) {
         _sourceFile = file;
     }
@@ -85,6 +88,7 @@ public abstract class ConfigamajigBase {
      * @return
      * @throws com.robotaccomplice.configamajig.ConfigException
      */
+    @Override
     public File toXmlFile( String filename ) throws ConfigException {
         File f = new File( filename );
 
@@ -100,65 +104,5 @@ public abstract class ConfigamajigBase {
         }
         
         return f;
-    }
-
-    /**
-     * Will pull the configuration file of the specified class based on a file
-     * path specified as system property "config.file"
-     * 
-     * @param <T>
-     * @param T
-     * @return
-     * @throws com.robotaccomplice.configamajig.ConfigException
-     */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T ) 
-            throws ConfigException {
-        if( System.getProperty( "config.file" ) == null ) {
-            throw new RuntimeException( "config.file property not specified!" );
-        }
-        
-        return fromXmlFile( T, System.getProperty( "config.file" ) );
-    }
-    
-    /**
-     * 
-     * @param <T>
-     * @param T
-     * @param filename
-     * @return 
-     * @throws com.robotaccomplice.configamajig.ConfigException 
-     */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, String filename ) 
-            throws ConfigException {
-        return fromXmlFile( T, new File( filename ) );
-    }
-
-    /**
-     *
-     * @param <T>
-     * @param T
-     * @param file
-     * @return
-     * @throws com.robotaccomplice.configamajig.ConfigException
-     */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, 
-            File file ) throws ConfigException {
-        String filename = file.getAbsolutePath();
-        
-        try {
-            if( file.exists() && file.canRead() ) {
-                JAXBContext jc = JAXBContext.newInstance( T );
-                Unmarshaller u = jc.createUnmarshaller();
-                T config = ( T ) u.unmarshal( file );
-                config.setSourceFilename( file.getAbsolutePath() );
-                config.setSourceFile( file );
-                return config;
-            } else {
-                throw new ConfigException( "Config is null for filename " + filename );
-            }
-        } catch( JAXBException je ) {
-            throw new ConfigException( "Unable to load configuration file: \"" + 
-                    filename + "\" - " + je.getMessage(), je );
-        }
     }
 }

@@ -17,7 +17,6 @@ package com.robotaccomplice.configamajig;
 
 import java.io.File;
 import java.io.IOException;
-import javax.xml.bind.JAXBException;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -65,7 +64,7 @@ public class ConfigReadWriteTest extends TestCase {
         config.setParity( 0 );
         config.toXmlFile( testXml.getAbsolutePath() );
 
-        ConfigamajigTest config2 = ConfigamajigTest.fromXmlFile( ConfigamajigTest.class, 
+        ConfigamajigTest config2 = Configamajig.fromXmlFile( ConfigamajigTest.class, 
                 testXml.getAbsolutePath() );
         
         System.out.println( "*** to file: " );
