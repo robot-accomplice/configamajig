@@ -1,6 +1,6 @@
 {
   "name": "configamajig",
-  "tagline": "A flexible XML and ( soon to be JSON) configuration file library that can be leveraged in a wide variety of Java projects",
-  "body": "### Authors and Contributors\r\n@vermicious\r\n",
+  "tagline": "A flexible XML and (soon to be JSON) configuration file library that can be leveraged in a wide variety of Java projects",
+  "body": "Configamajig is the product of my own need to create simply structured, but richly featured configuration files in a reliable and consistent way from project to project.  Configuration files can be structured in a way that makes the easily read and understood by people of varying technical ability without compromising support for complex Java objects.  Admittedly, JAXB does all of the heavy lifting here, but Configamajig has reduced or obviated the need for a lot of implementation-specific configuration coding in my projects.\r\n\r\n### Features\r\n- Apache 2.0 licensed\r\n- Simple and flexible API\r\n- Consistent marshalling and unmarshalling of Java objects to and from XML through JAXB-powered annotations\r\n- Real-time configuration file monitoring \r\n- Minimized external dependencies\r\n\r\n### Coming soon\r\n- JFXML driven configurator GUI\r\n- More granular event/handler driven configuration change notifications\r\n\r\n### Authors and Contributors\r\nJon Machen (@vermicious and @jmachen)\r\n",
   "note": "Don't delete this file! It's used internally to help with page regeneration."
 }
