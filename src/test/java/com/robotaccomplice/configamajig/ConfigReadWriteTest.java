@@ -47,9 +47,10 @@ public class ConfigReadWriteTest extends TestCase {
     /**
      *
      * @throws IOException
-     * @throws javax.xml.bind.JAXBException
+     * @throws com.robotaccomplice.configamajig.ConfigException
      */
-    public void testJBConfigWriteAndRead() throws IOException, JAXBException, ConfigException {
+    public void testJBConfigWriteAndRead() throws IOException, 
+            ConfigException {
         System.out.println( "*** JAXB config file test" );
         File testXml = new File( "test-jb.xml" );
         
