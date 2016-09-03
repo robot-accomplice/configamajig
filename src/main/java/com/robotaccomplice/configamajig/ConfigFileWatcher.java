@@ -63,7 +63,6 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
         try {
             Path p = Paths.get(_f.getPath());
             Path parent = p.getParent();
-            System.out.println( "*!*!*!*!*!*!* Watching directory " + parent );
                     
             WatchService w = parent.getFileSystem().newWatchService();
             parent.register(w, StandardWatchEventKinds.ENTRY_MODIFY);
