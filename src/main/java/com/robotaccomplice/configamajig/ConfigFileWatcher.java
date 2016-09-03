@@ -60,17 +60,22 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
 
         try {
             Path p = Paths.get( _f.getPath() );
-            WatchService w = p.getFileSystem().newWatchService();
+            WatchService w = p.getParent().getFileSystem().newWatchService();
             p.register( w, StandardWatchEventKinds.ENTRY_MODIFY );
             
             while( true ) {
-                WatchKey wKey = w.take();
-                
-                if( wKey != null ) {
-                    _ceh.configModified( _f );
+                try {
+                    WatchKey wKey = w.take();
+
+                    if( wKey != null ) {
+                        _ceh.configModified( _f );
+                    }
+                } catch( InterruptedException ie ) {
+                    // interrupted while waiting for take to return
+                    // do nothing and let the loop try the invocation again
                 }
             }
-        } catch( IOException | InterruptedException ex ) {
+        } catch( IOException ex ) {
             throw new RuntimeException( ex );
         }
     }
