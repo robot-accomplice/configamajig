@@ -62,8 +62,11 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
 
         try {
             Path p = Paths.get(_f.getPath());
-            WatchService w = p.getParent().getFileSystem().newWatchService();
-            p.register(w, StandardWatchEventKinds.ENTRY_MODIFY);
+            Path parent = p.getParent();
+            System.out.println( "Watching directory " + parent );
+                    
+            WatchService w = parent.getFileSystem().newWatchService();
+            parent.register(w, StandardWatchEventKinds.ENTRY_MODIFY);
 
             WatchKey wKey = null;
             while (true) {
@@ -85,7 +88,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
                         Path filename = ev.context();
 
                         if (filename.equals(p)) {
-                            _ceh.configModified(_f);
+                            _ceh.configModified(filename.toFile());
                         }
                     }
                     
