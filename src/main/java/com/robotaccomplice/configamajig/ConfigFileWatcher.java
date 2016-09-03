@@ -20,6 +20,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardWatchEventKinds;
+import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
+import java.nio.file.WatchEvent;
 import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
 
@@ -34,49 +36,66 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
     private final ConfigEventHandler _ceh;
 
     /**
-     * 
+     *
      * @param f
      * @param ceh
      */
-    public ConfigFileWatcher( File f, ConfigEventHandler ceh ) {
+    public ConfigFileWatcher(File f, ConfigEventHandler ceh) {
         _f = f;
         _ceh = ceh;
     }
 
     /**
-     * 
+     *
      * @param config
-     * @param ceh 
+     * @param ceh
      */
-    public ConfigFileWatcher( T config, ConfigEventHandler ceh ) {
-        this( config.getSourceFile(), ceh );
+    public ConfigFileWatcher(T config, ConfigEventHandler ceh) {
+        this(config.getSourceFile(), ceh);
     }
 
     /**
-     * 
+     *
      */
     @Override
     public void run() {
 
         try {
-            Path p = Paths.get( _f.getPath() );
+            Path p = Paths.get(_f.getPath());
             WatchService w = p.getParent().getFileSystem().newWatchService();
-            p.register( w, StandardWatchEventKinds.ENTRY_MODIFY );
-            
-            while( true ) {
-                try {
-                    WatchKey wKey = w.take();
+            p.register(w, StandardWatchEventKinds.ENTRY_MODIFY);
 
-                    if( wKey != null ) {
-                        _ceh.configModified( _f );
-                    }
-                } catch( InterruptedException ie ) {
+            WatchKey wKey = null;
+            while (true) {
+                try {
+                    wKey = w.take();
+                } catch (InterruptedException ie) {
                     // interrupted while waiting for take to return
                     // do nothing and let the loop try the invocation again
                 }
+
+                if (wKey != null) {
+                    for (WatchEvent<?> event : wKey.pollEvents()) {
+                        WatchEvent.Kind<?> kind = event.kind();
+                        if (kind == OVERFLOW) {
+                            continue;
+                        }
+
+                        WatchEvent<Path> ev = (WatchEvent<Path>) event;
+                        Path filename = ev.context();
+
+                        if (filename.equals(p)) {
+                            _ceh.configModified(_f);
+                        }
+                    }
+                    
+                    if( ! wKey.reset() ) {
+                        break;
+                    }
+                }
             }
-        } catch( IOException ex ) {
-            throw new RuntimeException( ex );
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
         }
     }
 }
