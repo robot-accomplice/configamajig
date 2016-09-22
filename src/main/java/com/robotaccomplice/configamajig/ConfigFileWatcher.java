@@ -59,8 +59,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
      */
     @Override
     public void run() {
-        Thread.currentThread().setName( "ConfigFileWatcher - " + 
-                Thread.currentThread().getName() );
+        Thread.currentThread().setName( "ConfigFileWatcher" );
 
         try {
             Path p = Paths.get(_f.getPath());
