@@ -5,9 +5,11 @@
     <artifactId>configamajig</artifactId>
     <version>1.0.4</version>
     <packaging>jar</packaging>
+    <name>Configamajig</name>   
     <developers>
         <developer>
             <name>Jon Machen</name>
+            <email>jon.machen@robotaccomplice.com</email>
         </developer>
     </developers>
     <properties>
