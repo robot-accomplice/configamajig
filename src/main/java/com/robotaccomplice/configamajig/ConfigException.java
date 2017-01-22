@@ -16,14 +16,16 @@
 package com.robotaccomplice.configamajig;
 
 /**
- *
+ * A distinct Exception class for Configuration errors
+ * 
  * @author Jon
  */
 public class ConfigException extends Exception {
     
     /**
+     * Initialize with a message
      * 
-     * @param message 
+     * @param message An error message you wish to include with a new instance of the exception
      */
     public ConfigException( String message ) {
         super( message );
@@ -31,7 +33,7 @@ public class ConfigException extends Exception {
     
     /**
      * 
-     * @param t 
+     * @param t A throwable you wish to attach to a new instance of the exception
      */
     public ConfigException( Throwable t ) {
         super( t );
@@ -39,8 +41,8 @@ public class ConfigException extends Exception {
     
     /**
      * 
-     * @param message 
-     * @param t 
+     * @param message An error message you wish to include with a new instance of the exception
+     * @param t A throwable you wish to attach to a new instance of the exception
      */
     public ConfigException( String message, Throwable t ) {
         super( message, t );

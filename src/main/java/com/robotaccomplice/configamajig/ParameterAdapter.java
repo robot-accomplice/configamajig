@@ -20,15 +20,17 @@ import java.util.Map;
 import javax.xml.bind.annotation.adapters.XmlAdapter;
 
 /**
- *
+ * A marshaling/unmarshaling utility class for the basic "parameter" type configuration element
+ * 
  * @author Jon
  */
 public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,String>>{
 
     /**
+     * Derive a Map object from the source parameter list
      * 
-     * @param pl
-     * @return
+     * @param pl A parameter list object from which you want to derive a standard Java Map
+     * @return The map
      * @throws Exception 
      */
     @Override
@@ -46,8 +48,8 @@ public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,Strin
 
     /**
      * 
-     * @param m
-     * @return
+     * @param m A Map from which you would like to derive a ParameterList
+     * @return The ParameterList
      * @throws Exception 
      */
     @Override

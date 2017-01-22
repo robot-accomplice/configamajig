@@ -11,7 +11,8 @@ import javax.xml.bind.JAXBException;
 import javax.xml.bind.Unmarshaller;
 
 /**
- *
+ * 
+ * 
  * @author vermi
  */
 public interface Configamajig {
@@ -87,9 +88,20 @@ public interface Configamajig {
         }
     }
     
+    /**
+     * An abstract reference to equals intended to encourage proper, atomic comparison of concrete Configamijig objects
+     * 
+     * @param o
+     * @return 
+     */
     @Override
     public boolean equals( Object o );
     
+    /**
+     * An abstract reference to hash intended to encourage proper, atomic comparison of concrete Configamijig objects
+     * 
+     * @return 
+     */
     @Override
     public int hashCode();
 }

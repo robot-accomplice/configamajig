@@ -28,7 +28,8 @@ import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
 
 /**
- *
+ * A class which will watch for configuration file changes and notify the specified ConfigEventHandler
+ * 
  * @author Jon
  * @param <T>
  */
@@ -39,8 +40,8 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
 
     /**
      *
-     * @param f
-     * @param ceh
+     * @param f The file to watch
+     * @param ceh The event handler that will be notified when a change is detected
      */
     public ConfigFileWatcher( File f, ConfigEventHandler ceh ) {
         _f = f;
@@ -49,15 +50,16 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
 
     /**
      *
-     * @param config
-     * @param ceh
+     * @param config A Configamajig object from which to derive a filename
+     * @param ceh The event handler that will be notified when a change is detected
      */
     public ConfigFileWatcher( T config, ConfigEventHandler ceh ) {
         this( config.getSourceFile(), ceh );
     }
 
     /**
-     *
+     * Run implementation that manages monitoring of the specified file
+     * 
      */
     @Override
     public void run() {

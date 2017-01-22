@@ -30,10 +30,10 @@ public abstract class ConfigamajigBase implements Configamajig {
     private File _sourceFile;
 
     /**
-     * force concrete implementations to implement their own equals
+     * encourages concrete implementations to implement their own equals
      *
      * @param o
-     * @return
+     * @return the results of the equals evaluation as a boolean
      */
     @Override
     public abstract boolean equals( Object o );
@@ -41,14 +41,14 @@ public abstract class ConfigamajigBase implements Configamajig {
     /**
      * necessary in order to do proper equals( Object o ) evaluations
      *
-     * @return
+     * @return the hashcode as an int
      */
     @Override
     public abstract int hashCode();
 
     /**
      *
-     * @return
+     * @return The configuration source filename as a String
      */
     @Override
     public String getSourceFilename() {
@@ -57,7 +57,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     
     /**
      * 
-     * @return 
+     * @return return The configuration source file as a File object
      */
     @Override
     public File getSourceFile() {
@@ -66,7 +66,7 @@ public abstract class ConfigamajigBase implements Configamajig {
 
     /**
      *
-     * @param sourceFilename
+     * @param sourceFilename The source configuration filename as a String
      */
     @Override
     public void setSourceFilename( String sourceFilename ) {
@@ -75,7 +75,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     
     /**
      * 
-     * @param file 
+     * @param file The source configuration file as a File object
      */
     @Override
     public void setSourceFile( File file ) {
@@ -84,7 +84,8 @@ public abstract class ConfigamajigBase implements Configamajig {
 
     /**
      *
-     * @param filename
+     * @param filename The target name for the toXmlFile operation, specified as a String
+     * 
      * @return
      * @throws com.robotaccomplice.configamajig.ConfigException
      */

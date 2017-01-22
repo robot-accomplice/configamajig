@@ -18,7 +18,8 @@ package com.robotaccomplice.configamajig;
 import java.io.File;
 
 /**
- *
+ * An interface to normalize concrete file modification event handlers
+ * 
  * @author Jon Machen
  */
 public interface ConfigEventHandler {
