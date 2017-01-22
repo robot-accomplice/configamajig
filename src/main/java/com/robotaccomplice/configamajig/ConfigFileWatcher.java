@@ -17,6 +17,8 @@ package com.robotaccomplice.configamajig;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardWatchEventKinds;
@@ -40,7 +42,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
      * @param f
      * @param ceh
      */
-    public ConfigFileWatcher(File f, ConfigEventHandler ceh) {
+    public ConfigFileWatcher( File f, ConfigEventHandler ceh ) {
         _f = f;
         _ceh = ceh;
     }
@@ -50,8 +52,8 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
      * @param config
      * @param ceh
      */
-    public ConfigFileWatcher(T config, ConfigEventHandler ceh) {
-        this(config.getSourceFile(), ceh);
+    public ConfigFileWatcher( T config, ConfigEventHandler ceh ) {
+        this( config.getSourceFile(), ceh );
     }
 
     /**
@@ -62,44 +64,48 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
         Thread.currentThread().setName( "ConfigFileWatcher" );
 
         try {
-            Path p = Paths.get(_f.getPath());
+            Path p = Paths.get( _f.getPath() );
             Path parent = p.getParent();
-                    
-            WatchService w = parent.getFileSystem().newWatchService();
-            parent.register(w, StandardWatchEventKinds.ENTRY_MODIFY);
 
-            WatchKey wKey = null;
-            while (true) {
-                try {
-                    wKey = w.take();
-                } catch (InterruptedException ie) {
-                    // interrupted while waiting for take to return
-                    // do nothing and let the loop try the invocation again
-                }
+            if( Files.isDirectory( parent, LinkOption.NOFOLLOW_LINKS ) ) {
+                WatchService w = parent.getFileSystem().newWatchService();
+                parent.register( w, StandardWatchEventKinds.ENTRY_MODIFY );
 
-                if (wKey != null) {
-                    for (WatchEvent<?> event : wKey.pollEvents()) {
-                        WatchEvent.Kind<?> kind = event.kind();
-                        if (kind == OVERFLOW) {
-                            continue;
+                WatchKey wKey = null;
+                while( true ) {
+                    try {
+                        wKey = w.take();
+                    } catch( InterruptedException ie ) {
+                        // interrupted while waiting for take to return
+                        // do nothing and let the loop try the invocation again
+                    }
+
+                    if( wKey != null ) {
+                        for( WatchEvent<?> event : wKey.pollEvents() ) {
+                            WatchEvent.Kind<?> kind = event.kind();
+                            if( kind == OVERFLOW ) {
+                                continue;
+                            }
+
+                            WatchEvent<Path> ev = ( WatchEvent<Path> ) event;
+                            Path dir = ( Path ) wKey.watchable();
+                            Path filename = dir.resolve( ev.context() );
+
+                            if( filename.toRealPath().equals( p.toRealPath() ) ) {
+                                _ceh.configModified( filename.toFile() );
+                            }
                         }
 
-                        WatchEvent<Path> ev = (WatchEvent<Path>) event;
-                        Path dir = ( Path )wKey.watchable();
-                        Path filename = dir.resolve( ev.context() );
-
-                        if (filename.toRealPath().equals(p.toRealPath())) {
-                            _ceh.configModified(filename.toFile());
+                        if( !wKey.reset() ) {
+                            break;
                         }
                     }
-                    
-                    if( ! wKey.reset() ) {
-                        break;
-                    }
                 }
+            } else {
+                throw new RuntimeException( parent + " is not a directory!" );
             }
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
+        } catch( IOException ex ) {
+            throw new RuntimeException( ex );
         }
     }
 }
