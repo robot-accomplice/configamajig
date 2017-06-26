@@ -21,8 +21,8 @@
     
     <groupId>com.robotaccomplice</groupId>
     <artifactId>configamajig</artifactId>
-    <version>1.0.4</version>
-    <packaging>jar-SNAPSHOT</packaging>
+    <version>1.0.4-SNAPSHOT</version>
+    <packaging>jar</packaging>
 
     <name>Configamajig</name>   
     <description>Java XML-based configuration file library</description>
