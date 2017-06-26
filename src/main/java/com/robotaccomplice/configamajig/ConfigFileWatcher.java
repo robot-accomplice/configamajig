@@ -33,28 +33,53 @@ import java.nio.file.WatchService;
  * @author Jon
  * @param <T>
  */
-public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
+public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, AutoCloseable {
+    
+    public final static int DEFAULT_INTERVAL = 60000;
 
     private final File _f;
     private final ConfigEventHandler _ceh;
+    private final int _interval;
+    private boolean _keepWatching = true;
 
     /**
      *
      * @param f The file to watch
      * @param ceh The event handler that will be notified when a change is detected
+     * @param interval The frequency (in milliseconds) to check for file changes
      */
-    public ConfigFileWatcher( File f, ConfigEventHandler ceh ) {
+    public ConfigFileWatcher( File f, ConfigEventHandler ceh, int interval ) {
         _f = f;
         _ceh = ceh;
+        _interval = interval;
+    }
+    
+    /**
+     * Uses the default interval of 1 minute
+     * @param f The file to watch
+     * @param ceh The event handler that will be notified when a change is detected
+     */
+    public ConfigFileWatcher( File f, ConfigEventHandler ceh ) {
+        this( f, ceh, DEFAULT_INTERVAL );
     }
 
     /**
      *
      * @param config A Configamajig object from which to derive a filename
      * @param ceh The event handler that will be notified when a change is detected
+     * @param interval The frequency (in milliseconds) to check for file changes
+     */
+    public ConfigFileWatcher( T config, ConfigEventHandler ceh, int interval ) {
+        this( config.getSourceFile(), ceh, interval );
+    }
+    
+    /**
+     * Uses the default interval of 1 minute
+     * @param config
+     * @param ceh 
      */
     public ConfigFileWatcher( T config, ConfigEventHandler ceh ) {
-        this( config.getSourceFile(), ceh );
+        this( config, ceh, DEFAULT_INTERVAL );
     }
 
     /**
@@ -74,7 +99,13 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
                 parent.register( w, StandardWatchEventKinds.ENTRY_MODIFY );
 
                 WatchKey wKey = null;
-                while( true ) {
+                while( _keepWatching ) {
+                    try {
+                        Thread.sleep( _interval );
+                    } catch( InterruptedException ie ) {
+                        // do nothing
+                    }
+                    
                     try {
                         wKey = w.take();
                     } catch( InterruptedException ie ) {
@@ -109,5 +140,13 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable {
         } catch( IOException ex ) {
             throw new RuntimeException( ex );
         }
+    }
+    
+    /**
+     * 
+     */
+    @Override
+    public void close() {
+        _keepWatching = false;
     }
 }
