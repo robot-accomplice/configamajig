@@ -26,6 +26,7 @@ import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
 import java.nio.file.WatchEvent;
 import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * A class which will watch for configuration file changes and notify the specified ConfigEventHandler
@@ -101,15 +102,9 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, 
                 WatchKey wKey = null;
                 while( _keepWatching ) {
                     try {
-                        Thread.sleep( _interval );
+                        wKey = w.poll( _interval, TimeUnit.MILLISECONDS );
                     } catch( InterruptedException ie ) {
-                        // do nothing
-                    }
-                    
-                    try {
-                        wKey = w.take();
-                    } catch( InterruptedException ie ) {
-                        // interrupted while waiting for take to return
+                        // interrupted while waiting for poll to return
                         // do nothing and let the loop try the invocation again
                     }
 
