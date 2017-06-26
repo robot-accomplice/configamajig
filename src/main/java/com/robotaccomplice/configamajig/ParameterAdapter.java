@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.adapters.XmlAdapter;
 /**
  * A marshaling/unmarshaling utility class for the basic "parameter" type configuration element
  * 
- * @author Jon
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,String>>{
 
@@ -31,10 +31,9 @@ public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,Strin
      * 
      * @param pl A parameter list object from which you want to derive a standard Java Map
      * @return The map
-     * @throws Exception 
      */
     @Override
-    public Map<String,String> unmarshal( ParameterList pl ) throws Exception {
+    public Map<String,String> unmarshal( ParameterList pl ) {
         Map<String,String> map = new HashMap<>();
         
         if( pl != null ) {
@@ -47,17 +46,16 @@ public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,Strin
     }
 
     /**
-     * 
-     * @param m A Map from which you would like to derive a ParameterList
+     * Marshals a {@literal Map<String, String>} to a ParameterList object
+     * @param map A Map from which you would like to derive a ParameterList
      * @return The ParameterList
-     * @throws Exception 
      */
     @Override
-    public ParameterList marshal( Map<String, String> m ) throws Exception {
+    public ParameterList marshal( Map<String, String> map ) {
         ParameterList pl = new ParameterList();
         
-        if( m != null ) {
-            m.entrySet().stream().map( ( e ) -> {
+        if( map != null ) {
+            map.entrySet().stream().map( ( e ) -> {
                 Parameter p = new Parameter();
                 p.key = e.getKey();
                 p.value = e.getValue();

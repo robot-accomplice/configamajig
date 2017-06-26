@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 /**
  * A simple key, value configuration element
  * 
- * @author Jon
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 @XmlAccessorType( XmlAccessType.NONE )
 @XmlRootElement( name="param" )
@@ -36,7 +36,7 @@ public class Parameter {
     public String value;
     
     /**
-     * 
+     * A basic, no parameter constructor
      */
     public Parameter() {
     }

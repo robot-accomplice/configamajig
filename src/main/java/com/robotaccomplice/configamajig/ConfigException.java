@@ -18,7 +18,7 @@ package com.robotaccomplice.configamajig;
 /**
  * A distinct Exception class for Configuration errors
  * 
- * @author Jon
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public class ConfigException extends Exception {
     

@@ -11,13 +11,12 @@ import javax.xml.bind.JAXBException;
 import javax.xml.bind.Unmarshaller;
 
 /**
+ * The interface representing the structure of a concrete implementation of a Configamajig object
  * 
- * 
- * @author vermi
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public interface Configamajig {
 
-    
     public String getSourceFilename();
     
     public void setSourceFilename( String filename );
@@ -32,12 +31,12 @@ public interface Configamajig {
      * Will pull the configuration file of the specified class based on a file
      * path specified as system property "config.file"
      * 
-     * @param <T>
-     * @param T
-     * @return
-     * @throws com.robotaccomplice.configamajig.ConfigException
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @return A new instance of the specified class (T)
+     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception
      */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T ) 
+    public static <T extends Configamajig> T fromXmlFile( Class T ) 
             throws ConfigException {
         if( System.getProperty( "config.file" ) == null ) {
             throw new ConfigException( "config.file property not specified!" );
@@ -47,27 +46,31 @@ public interface Configamajig {
     }
     
     /**
+     * Will pull the configuration file of the specified class based on a file
+     * path specified as system property "config.file"
      * 
-     * @param <T>
-     * @param T
-     * @param filename
-     * @return 
-     * @throws com.robotaccomplice.configamajig.ConfigException 
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param filename The name of the existing file which contains a configuration matching the object definition in class T
+     * @return A new instance of the specified class (T)
+     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception
      */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, String filename ) 
+    public static <T extends Configamajig> T fromXmlFile( Class T, String filename ) 
             throws ConfigException {
         return fromXmlFile( T, new File( filename ) );
     }
 
     /**
-     *
-     * @param <T>
-     * @param T
-     * @param file
-     * @return
-     * @throws com.robotaccomplice.configamajig.ConfigException
+     * Will pull the configuration file of the specified class based on a file
+     * path specified as system property "config.file"
+     * 
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param file The existing file which contains a configuration matching the object definition in class T
+     * @return A new instance of the specified class (T)
+     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception
      */
-    public static <T extends ConfigamajigBase> T fromXmlFile( Class T, 
+    public static <T extends Configamajig> T fromXmlFile( Class T, 
             File file ) throws ConfigException {
         String filename = file.getAbsolutePath();
         
@@ -91,8 +94,8 @@ public interface Configamajig {
     /**
      * An abstract reference to equals intended to encourage proper, atomic comparison of concrete Configamijig objects
      * 
-     * @param o
-     * @return 
+     * @param o the "foreign" object to compare to the current object
+     * @return a boolean value representing whether or not the specified object is equal to the current object
      */
     @Override
     public abstract boolean equals( Object o );
@@ -100,7 +103,7 @@ public interface Configamajig {
     /**
      * An abstract reference to hash intended to encourage proper, atomic comparison of concrete Configamijig objects
      * 
-     * @return 
+     * @return the calculated hashcode as an integer
      */
     @Override
     public abstract int hashCode();

@@ -21,7 +21,7 @@ import java.util.List;
 /**
  * A utility class to simplify marshaling and unmarshaling simple key,value configuration parameters
  * 
- * @author Jon
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public class ParameterList {
     

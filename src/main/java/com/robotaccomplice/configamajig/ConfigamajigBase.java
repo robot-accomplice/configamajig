@@ -21,8 +21,10 @@ import javax.xml.bind.JAXBException;
 import javax.xml.bind.Marshaller;
 
 /**
- *
- * @author Jon
+ * A partial implementation of the Configamajig interface.  Includes some simple
+ * utility methods
+ * 
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public abstract class ConfigamajigBase implements Configamajig {
     
@@ -30,24 +32,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     private File _sourceFile;
 
     /**
-     * encourages concrete implementations to implement their own equals
-     *
-     * @param o
-     * @return the results of the equals evaluation as a boolean
-     */
-    @Override
-    public abstract boolean equals( Object o );
-
-    /**
-     * necessary in order to do proper equals( Object o ) evaluations
-     *
-     * @return the hashcode as an int
-     */
-    @Override
-    public abstract int hashCode();
-
-    /**
-     *
+     * Returns the name of the xml configuration file
      * @return The configuration source filename as a String
      */
     @Override
@@ -56,7 +41,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     }
     
     /**
-     * 
+     * Returns a File object representing the xml configuration file
      * @return return The configuration source file as a File object
      */
     @Override
@@ -65,7 +50,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     }
 
     /**
-     *
+     * Sets the xml configuration file name
      * @param sourceFilename The source configuration filename as a String
      */
     @Override
@@ -74,7 +59,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     }
     
     /**
-     * 
+     * Sets the xml configuration file as a File object
      * @param file The source configuration file as a File object
      */
     @Override
@@ -83,11 +68,11 @@ public abstract class ConfigamajigBase implements Configamajig {
     }
 
     /**
-     *
+     * Creates a file of the specified name and Marshals the current configuration object to that file
      * @param filename The target name for the toXmlFile operation, specified as a String
      * 
-     * @return
-     * @throws com.robotaccomplice.configamajig.ConfigException
+     * @return A file object based on the provided file name
+     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception wrapper around any JAXBException
      */
     @Override
     public File toXmlFile( String filename ) throws ConfigException {

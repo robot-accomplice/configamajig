@@ -30,11 +30,11 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * A class which will watch for configuration file changes and notify the specified ConfigEventHandler
+ * @param <T> The class of the concrete implementation of the Configamajig interface
  * 
- * @author Jon
- * @param <T>
+ * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
-public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, AutoCloseable {
+public class ConfigFileWatcher<T extends Configamajig> implements Runnable, AutoCloseable {
     
     public final static int DEFAULT_INTERVAL = 60000;
 
@@ -44,7 +44,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, 
     private boolean _keepWatching = true;
 
     /**
-     *
+     * Instantiates a new instance of ConfigFileWatcher
      * @param f The file to watch
      * @param ceh The event handler that will be notified when a change is detected
      * @param interval The frequency (in milliseconds) to check for file changes
@@ -56,7 +56,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, 
     }
     
     /**
-     * Uses the default interval of 1 minute
+     * Instantiates a new instance of ConfigFileWatcher using the default interval of 1 minute
      * @param f The file to watch
      * @param ceh The event handler that will be notified when a change is detected
      */
@@ -65,7 +65,7 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, 
     }
 
     /**
-     *
+     * Instantiates a new instance of ConfigFileWatcher
      * @param config A Configamajig object from which to derive a filename
      * @param ceh The event handler that will be notified when a change is detected
      * @param interval The frequency (in milliseconds) to check for file changes
@@ -75,9 +75,9 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, 
     }
     
     /**
-     * Uses the default interval of 1 minute
-     * @param config
-     * @param ceh 
+     * Instantiates a new instance of ConfigfileWatcher using the default interval of 1 minute
+     * @param config A Configamajig object from which to derive a filename
+     * @param ceh The event handler that will be notified when a change is detected
      */
     public ConfigFileWatcher( T config, ConfigEventHandler ceh ) {
         this( config, ceh, DEFAULT_INTERVAL );
@@ -85,7 +85,6 @@ public class ConfigFileWatcher<T extends ConfigamajigBase> implements Runnable, 
 
     /**
      * Run implementation that manages monitoring of the specified file
-     * 
      */
     @Override
     public void run() {
