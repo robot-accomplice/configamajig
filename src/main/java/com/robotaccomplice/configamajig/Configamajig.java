@@ -40,7 +40,7 @@ public interface Configamajig {
     public static <T extends ConfigamajigBase> T fromXmlFile( Class T ) 
             throws ConfigException {
         if( System.getProperty( "config.file" ) == null ) {
-            throw new RuntimeException( "config.file property not specified!" );
+            throw new ConfigException( "config.file property not specified!" );
         }
         
         return fromXmlFile( T, System.getProperty( "config.file" ) );
@@ -95,7 +95,7 @@ public interface Configamajig {
      * @return 
      */
     @Override
-    public boolean equals( Object o );
+    public abstract boolean equals( Object o );
     
     /**
      * An abstract reference to hash intended to encourage proper, atomic comparison of concrete Configamijig objects
@@ -103,5 +103,5 @@ public interface Configamajig {
      * @return 
      */
     @Override
-    public int hashCode();
+    public abstract int hashCode();
 }
