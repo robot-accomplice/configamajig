@@ -24,22 +24,22 @@ import javax.xml.bind.annotation.adapters.XmlAdapter;
  * 
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
-public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,String>>{
+public class ParameterAdapter extends XmlAdapter<Parameter [], Map<String,String>>{
 
     /**
      * Derive a Map object from the source parameter list
      * 
-     * @param pl A parameter list object from which you want to derive a standard Java Map
+     * @param params A parameter array from which you want to derive a standard Java Map
      * @return The map
      */
     @Override
-    public Map<String,String> unmarshal( ParameterList pl ) {
+    public Map<String,String> unmarshal( Parameter [] params ) {
         Map<String,String> map = new HashMap<>();
         
-        if( pl != null ) {
-            pl.param.stream().forEach( ( p ) -> {
+        if( params != null ) {
+            for( Parameter p : params ) {
                 map.put( p.key, p.value );
-            } );
+            }
         }
         
         return map;
@@ -51,20 +51,19 @@ public class ParameterAdapter extends XmlAdapter<ParameterList, Map<String,Strin
      * @return The ParameterList
      */
     @Override
-    public ParameterList marshal( Map<String, String> map ) {
-        ParameterList pl = new ParameterList();
+    public Parameter [] marshal( Map<String, String> map ) {
+        Parameter [] params = null;
         
         if( map != null ) {
-            map.entrySet().stream().map( ( e ) -> {
-                Parameter p = new Parameter();
-                p.key = e.getKey();
-                p.value = e.getValue();
-                return p;
-            } ).forEach( ( p ) -> {
-                pl.param.add( p );
-            } );
+            params = new Parameter[ map.size() ];
+            
+            int i = 0;
+            for( String key : map.keySet() ) {
+                Parameter p = new Parameter( key, map.get( key ) );
+                params[i++] = p;
+            }
         }
         
-        return pl;
+        return params;
     }
 }
