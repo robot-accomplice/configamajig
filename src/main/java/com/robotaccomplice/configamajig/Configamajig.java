@@ -59,7 +59,7 @@ public interface Configamajig {
      * @return A new instance of the specified class (T)
      * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromXmlFile( Class T ) 
+    public static <T extends Configamajig> T fromXmlFile( Class<? extends Configamajig> T ) 
             throws ConfigException {
         if( System.getProperty( "config.file" ) == null ) {
             throw new ConfigException( "config.file property not specified!" );
@@ -78,7 +78,7 @@ public interface Configamajig {
      * @return A new instance of the specified class (T)
      * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromXmlFile( Class T, String filename ) 
+    public static <T extends Configamajig> T fromXmlFile( Class<? extends Configamajig> T, String filename ) 
             throws ConfigException {
         return fromXmlFile( T, new File( filename ) );
     }
@@ -93,15 +93,14 @@ public interface Configamajig {
      * @return A new instance of the specified class (T)
      * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromXmlFile( Class T, 
-            File file ) throws ConfigException {
+    public static <T extends Configamajig> T fromXmlFile( Class<? extends Configamajig> T, File file ) throws ConfigException {
         String filename = file.getAbsolutePath();
         
         try {
             if( file.exists() && file.canRead() ) {
-                JAXBContext jc = JAXBContext.newInstance( T );
-                Unmarshaller u = jc.createUnmarshaller();
-                T config = ( T ) u.unmarshal( file );
+                JAXBContext jc = JAXBContext.<Class<? extends Configamajig>>newInstance( T );
+                Unmarshaller u = jc.<T>createUnmarshaller();
+                T config = ( T )u.<T>unmarshal( file );
                 config.setSourceFilename( file.getAbsolutePath() );
                 config.setSourceFile( file );
                 return config;
