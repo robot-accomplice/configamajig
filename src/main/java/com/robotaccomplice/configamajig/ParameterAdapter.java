@@ -16,7 +16,6 @@
 package com.robotaccomplice.configamajig;
 
 import java.util.HashMap;
-import java.util.Map;
 import javax.xml.bind.annotation.adapters.XmlAdapter;
 
 /**
@@ -24,7 +23,7 @@ import javax.xml.bind.annotation.adapters.XmlAdapter;
  * 
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
-public class ParameterAdapter extends XmlAdapter<Parameter [], Map<String,String>>{
+public class ParameterAdapter extends XmlAdapter<Parameter [], HashMap<String,String>>{
 
     /**
      * Derive a Map object from the source parameter list
@@ -33,8 +32,8 @@ public class ParameterAdapter extends XmlAdapter<Parameter [], Map<String,String
      * @return The map
      */
     @Override
-    public Map<String,String> unmarshal( Parameter [] params ) {
-        Map<String,String> map = new HashMap<>();
+    public HashMap<String,String> unmarshal( Parameter [] params ) {
+        HashMap<String,String> map = new HashMap<>();
         
         if( params != null ) {
             for( Parameter p : params ) {
@@ -51,7 +50,7 @@ public class ParameterAdapter extends XmlAdapter<Parameter [], Map<String,String
      * @return The ParameterList
      */
     @Override
-    public Parameter [] marshal( Map<String, String> map ) {
+    public Parameter [] marshal( HashMap<String, String> map ) {
         Parameter [] params = null;
         
         if( map != null ) {
