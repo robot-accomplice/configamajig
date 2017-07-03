@@ -17,6 +17,7 @@ package com.robotaccomplice.configamajig;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -62,6 +63,9 @@ public class ConfigReadWriteTest extends TestCase {
         config.setPortSpeed( 38400 );
         config.setDataBits( 8 );
         config.setParity( 0 );
+        HashMap<String,String> myMap = new HashMap<>();
+        myMap.put( "name", "value" );
+        config.setParams( myMap );
         config.toXmlFile( testXml.getAbsolutePath() );
 
         ConfigamajigTest config2 = Configamajig.fromXmlFile( ConfigamajigTest.class, 
@@ -76,6 +80,6 @@ public class ConfigReadWriteTest extends TestCase {
         assertTrue( config.equals( config2 ) );
         System.out.println( "config contents are equivalent!" );
         
-        if( testXml.exists() ) testXml.delete();
+        //if( testXml.exists() ) testXml.delete();
     }
 }
