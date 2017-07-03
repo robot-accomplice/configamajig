@@ -28,6 +28,29 @@ public interface Configamajig {
     public File toXmlFile( String fileName ) throws ConfigException;
 
     /**
+     * A utility method for pulling version, vendor, and spec title values from the manifest and 
+     * returning them as a well formatted string for logging or printing purposes
+     * 
+     * @param <T>
+     * @param objectPackage
+     * @return 
+     */
+    public static <T> String fetchVersionFromManifest( Package objectPackage ) {
+        String name = objectPackage.getSpecificationTitle();
+        String vendor = objectPackage.getSpecificationVendor();
+        String specVersion = objectPackage.getSpecificationVersion();
+
+        return 
+                "\n=====================================================" +
+                "\n MANIFEST DETAILS: " +
+                "\n=====================================================" +
+                "\n Package name           : " + name +
+                "\n Package vendor         : " + vendor +
+                "\n Package version        : " + specVersion +
+                "\n=====================================================";
+    }
+    
+    /**
      * Will pull the configuration file of the specified class based on a file
      * path specified as system property "config.file"
      * 
