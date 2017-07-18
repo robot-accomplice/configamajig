@@ -34,11 +34,10 @@ public interface Configamajig {
      * A utility method for pulling version, vendor, and spec title values from the manifest and 
      * returning them as a well formatted string for logging or printing purposes
      * 
-     * @param <T>
-     * @param objectPackage
+     * @param c The class for which you want to return manifest details
      * @return 
      */
-    public static <T> String fetchDetailsFromManifest( Class c ) {
+    public static String fetchDetailsFromManifest( Class c ) {
         Package objectPackage = c.getPackage();
         
         String name = objectPackage.getSpecificationTitle();
