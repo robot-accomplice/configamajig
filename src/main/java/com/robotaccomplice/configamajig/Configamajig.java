@@ -5,6 +5,7 @@
  */
 package com.robotaccomplice.configamajig;
 
+import java.util.logging.Logger;
 import java.io.File;
 import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
@@ -16,6 +17,8 @@ import javax.xml.bind.Unmarshaller;
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public interface Configamajig {
+    
+    Logger LOG = Logger.getLogger( Configamajig.class.getName() );
 
     public String getSourceFilename();
     
@@ -35,19 +38,24 @@ public interface Configamajig {
      * @param objectPackage
      * @return 
      */
-    public static <T> String fetchVersionFromManifest( Package objectPackage ) {
+    public static <T> String fetchDetailsFromManifest( Class c ) {
+        Package objectPackage = c.getPackage();
+        
         String name = objectPackage.getSpecificationTitle();
         String vendor = objectPackage.getSpecificationVendor();
         String specVersion = objectPackage.getSpecificationVersion();
+        
+        StringBuilder sb = new StringBuilder();
 
-        return 
-                "\n=====================================================" +
-                "\n MANIFEST DETAILS: " +
-                "\n=====================================================" +
-                "\n Package name           : " + name +
-                "\n Package vendor         : " + vendor +
-                "\n Package version        : " + specVersion +
-                "\n=====================================================";
+        sb.append( "\n=====================================================" );
+        sb.append( "\n MANIFEST DETAILS: " );
+        sb.append( "\n=====================================================" );
+        sb.append( "\n Package name           : " ).append( name );
+        sb.append( "\n Package vendor         : " ).append( vendor );
+        sb.append( "\n Package version        : " ).append( specVersion );
+        sb.append( "\n=====================================================" );
+        
+        return sb.toString();
     }
     
     /**
