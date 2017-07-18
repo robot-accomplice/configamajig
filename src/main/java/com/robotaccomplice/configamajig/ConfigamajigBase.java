@@ -30,7 +30,7 @@ public abstract class ConfigamajigBase implements Configamajig {
     
     private String _sourceFilename;
     private File _sourceFile;
-
+    
     /**
      * Returns the name of the xml configuration file
      * @return The configuration source filename as a String
