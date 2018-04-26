@@ -69,9 +69,10 @@ public abstract class ConfigamajigBase implements Configamajig {
     
     /**
      * an over-rideable method that provides a generic way of performing implementation specific configuration validation
+     * @throws com.robotaccomplice.configamajig.ConfigException
      */
     @Override
-    public void validate() {
+    public void validate() throws ConfigException {
         // do nothing
     }
 
