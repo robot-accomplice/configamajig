@@ -5,7 +5,6 @@
  */
 package com.robotaccomplice.configamajig;
 
-import java.util.logging.Logger;
 import java.io.File;
 import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
@@ -18,8 +17,6 @@ import javax.xml.bind.Unmarshaller;
  */
 public interface Configamajig {
     
-    Logger LOG = Logger.getLogger( Configamajig.class.getName() );
-
     public String getSourceFilename();
     
     public void setSourceFilename( String filename );
@@ -110,6 +107,7 @@ public interface Configamajig {
                 T config = ( T )u.<T>unmarshal( file );
                 config.setSourceFilename( file.getAbsolutePath() );
                 config.setSourceFile( file );
+                config.validate();
                 return config;
             } else {
                 throw new ConfigException( "Config is null for filename " + filename );
@@ -119,6 +117,13 @@ public interface Configamajig {
                     filename + "\" - " + je.getMessage(), je );
         }
     }
+    
+    /**
+     * An abstract method to facilitate implementation specific configuration validation
+     * 
+     * @throws ConfigException 
+     */
+    public abstract void validate() throws ConfigException;
     
     /**
      * An abstract reference to equals intended to encourage proper, atomic comparison of concrete Configamijig objects

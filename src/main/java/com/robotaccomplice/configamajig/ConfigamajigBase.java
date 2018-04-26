@@ -66,6 +66,14 @@ public abstract class ConfigamajigBase implements Configamajig {
     public void setSourceFile( File file ) {
         _sourceFile = file;
     }
+    
+    /**
+     * an over-rideable method that provides a generic way of performing implementation specific configuration validation
+     */
+    @Override
+    public void validate() {
+        // do nothing
+    }
 
     /**
      * Creates a file of the specified name and Marshals the current configuration object to that file
