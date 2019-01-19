@@ -18,6 +18,8 @@ package com.robotaccomplice.configamajig;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -28,58 +30,155 @@ import junit.framework.TestSuite;
  */
 public class ConfigReadWriteTest extends TestCase {
 
+    private final static Logger LOG = Logger.getLogger("TEST");
+    private final static boolean CLEANUP = Boolean.parseBoolean(System.getProperty("testCleanup", "false"));
+
     /**
      * Create the test case
      *
      * @param testName name of the test case
      */
-    public ConfigReadWriteTest( String testName ) {
-        super( testName );
+    public ConfigReadWriteTest(String testName) {
+        super(testName);
     }
 
     /**
      * @return the suite of tests being tested
      */
     public static Test suite() {
-        return new TestSuite( ConfigReadWriteTest.class );
+        return new TestSuite(ConfigReadWriteTest.class);
+    }
+    
+    /**
+     * 
+     */
+    public TestConfig buildConfig() {
+        TestConfig config = new TestConfig();
+        config.setPortName("COM3");
+        config.setPortSpeed(38400);
+        config.setDataBits(8);
+        config.setParity(0);
+        HashMap<String, String> myMap = new HashMap<>();
+        myMap.put("param1", "value1");
+        myMap.put("param2", "value2");
+        config.setParams(myMap);
+        
+        return config;
     }
 
     /**
      *
-     * @throws IOException
-     * @throws com.robotaccomplice.configamajig.ConfigException
      */
-    public void testJBConfigWriteAndRead() throws IOException, 
-            ConfigException {
-        System.out.println( "*** JAXB config file test" );
-        File testXml = new File( "test-jb.xml" );
-        
-        if( testXml.exists() ) testXml.delete();
-        
-        testXml.createNewFile();
-        
-        ConfigamajigTest config = new ConfigamajigTest();
-        config.setPortName( "COM3" );
-        config.setPortSpeed( 38400 );
-        config.setDataBits( 8 );
-        config.setParity( 0 );
-        HashMap<String,String> myMap = new HashMap<>();
-        myMap.put( "name", "value" );
-        config.setParams( myMap );
-        config.toXmlFile( testXml.getAbsolutePath() );
+    public void testJsonConfigWriteAndRead() {
+        System.out.println("*** JSON Read/Write config file test");
+        File toFile = new File("test.json");
 
-        ConfigamajigTest config2 = Configamajig.fromXmlFile( ConfigamajigTest.class, 
-                testXml.getAbsolutePath() );
-        
-        System.out.println( "*** to file: " );
-        System.out.println( config.toString() );
-        
-        System.out.println( "*** from file: " );
-        System.out.println( config2.toString() );
-        
-        assertTrue( config.equals( config2 ) );
-        System.out.println( "config contents are equivalent!" );
-        
-        //if( testXml.exists() ) testXml.delete();
+        if (toFile.exists()) {
+            toFile.delete();
+        }
+
+        try {
+            toFile.createNewFile();
+            TestConfig config = buildConfig();
+            
+            config.toJsonFile(toFile.getAbsolutePath());
+            
+            TestConfig fromFile = Configamajig.fromJsonFile(TestConfig.class,
+                    toFile.getAbsolutePath());
+
+            System.out.println("*** to file: ");
+            System.out.println(config.toString());
+
+            System.out.println("*** from file: ");
+            System.out.println(fromFile.toString());
+
+            assertTrue(config.equals(fromFile));
+            System.out.println("config contents are equivalent!");
+        } catch (ConfigException | IOException e) {
+            LOG.log(Level.SEVERE, e.getMessage(), e);
+            throw new RuntimeException(e);
+        }
+
+        if (CLEANUP && toFile.exists()) {
+            toFile.delete();
+        }
+    }
+
+    /**
+     * 
+     */
+    public void testYamlConfigWriteAndRead() {
+        System.out.println("*** Yaml Read/Write config file test");
+        File toFile = new File("test.yml");
+
+        if (toFile.exists()) {
+            toFile.delete();
+        }
+
+        try {
+            toFile.createNewFile();
+            TestConfig config = buildConfig();
+            
+            config.toYamlFile(toFile.getAbsolutePath());
+            
+            TestConfig fromFile = Configamajig.fromYamlFile(TestConfig.class,
+                    toFile.getAbsolutePath());
+
+            System.out.println("*** to file: ");
+            System.out.println(config.toString());
+
+            System.out.println("*** from file: ");
+            System.out.println(fromFile.toString());
+
+            assertTrue(config.equals(fromFile));
+            System.out.println("config contents are equivalent!");
+        } catch (ConfigException | IOException e) {
+            LOG.log(Level.SEVERE, e.getMessage(), e);
+            throw new RuntimeException(e);
+        }
+
+
+        if (CLEANUP && toFile.exists()) {
+            toFile.delete();
+        }
+    }
+    
+    /**
+     *
+     */
+    public void testXmlConfigWriteAndRead() {
+        System.out.println("*** XML Read/Write config file test");
+        File testXml = new File("test.xml");
+
+        if (testXml.exists()) {
+            testXml.delete();
+        }
+
+        try {
+            testXml.createNewFile();
+            TestConfig config = buildConfig();
+            
+            config.toXmlFile(testXml.getAbsolutePath());
+            
+            TestConfig fromFile = Configamajig.fromXmlFile(TestConfig.class,
+                    testXml.getAbsolutePath());
+
+            System.out.println("*** to file: ");
+            System.out.println(config.toString());
+
+            System.out.println("*** from file: ");
+            System.out.println(fromFile.toString());
+
+            assertTrue(config.equals(fromFile));
+            System.out.println("config contents are equivalent!");
+        } catch (ConfigException | IOException e) {
+            LOG.log(Level.SEVERE, e.getMessage(), e);
+            throw new RuntimeException(e);
+        }
+
+
+        if (CLEANUP && testXml.exists()) {
+            testXml.delete();
+        }
     }
 }
