@@ -19,16 +19,16 @@ import java.io.File;
 
 /**
  * An interface to normalize concrete file modification event handlers
- * 
+ *
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
 public interface ConfigEventHandler {
-    
+
     /**
      * Notifies a concrete implementation of the handler that the referenced
      * watched file was modified
-     * 
+     *
      * @param f the file to watch
      */
-    public void configModified( File f );
+    public void configModified(File f);
 }
