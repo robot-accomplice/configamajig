@@ -13,3 +13,18 @@ Configamajig is the product of my own need to create simply structured, but rich
 
 # Authors/Contributors
 Jon Machen (@vermicious and @jmachen)
+
+# Maven:
+```
+<dependency>
+    <groupId>com.robotaccomplice</groupId>
+    <artifactId>configamajig</artifactId>
+    <version>1.1.1</version>
+</dependency>
+```
+
+# Included Dependencies
+
+- <dependency><groupId>com.fasterxml.jackson.dataformat</groupId> <artifactId>jackson-dataformat-yaml</artifactId>  <version>2.9.8</version></dependency>
+- <dependency><groupId>com.fasterxml.jackson.dataformat</groupId> <artifactId>jackson-dataformat-xml</artifactId> <version>2.9.8</version></dependency>
+- <dependency><groupId>com.fasterxml.jackson.core</groupId> <artifactId>jackson-databind</artifactId> <version>2.9.8</version></dependency>
