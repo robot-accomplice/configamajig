@@ -62,12 +62,12 @@ public interface Configamajig {
     public int hashCode();
 
     /**
-     * A utility method for pulling version, vendor, and spec title values from
+     * A utility method for reading version, vendor, and spec title values from
      * the manifest and returning them as a well formatted string for logging or
      * printing purposes
      *
      * @param c The class for which you want to return manifest details
-     * @return
+     * @return a String representing some manifest details
      */
     public static String fetchDetailsFromManifest(Class c) {
         Package objectPackage = c.getPackage();
@@ -90,14 +90,13 @@ public interface Configamajig {
     }
 
     /**
-     * Will pull the configuration file of the specified class based on a file
+     * Will read the configuration file of the specified class based on a file
      * path specified as system property "config.file"
      *
      * @param <T> The concrete class implementing the Configamajig interface
      * @param T The concrete class implementing the Configamajig interface
      * @return A new instance of the specified class (T)
-     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig
-     * specific exception
+     * @throws ConfigException A Configamajig specific exception
      */
     public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T)
             throws ConfigException {
@@ -109,7 +108,7 @@ public interface Configamajig {
     }
 
     /**
-     * Will pull the configuration file of the specified class based on a file
+     * Will read the configuration file of the specified class based on a file
      * path specified as system property "config.file"
      *
      * @param <T> The concrete class implementing the Configamajig interface
@@ -117,45 +116,50 @@ public interface Configamajig {
      * @param filename The name of the existing file which contains a
      * configuration matching the object definition in class T
      * @return A new instance of the specified class (T)
-     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig
-     * specific exception
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, String filename)
+    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, 
+            String filename)
             throws ConfigException {
         return fromXmlFile(T, new File(filename));
     }
 
     /**
+     * Will read the configuration file of the specified class based on a file
+     * path specified as system property "config.file"
      *
-     * @param <T>
-     * @param T
-     * @param file
-     * @return
-     * @throws ConfigException
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param file The existing file which contains a configuration matching the 
+     * object definition in class T
+     * @return A new instance of the specified class (T)
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, 
+            File file) throws ConfigException {
         return fromFile(T, file, new XmlMapper(new XmlFactory()));
     }
     
     /**
+     * Serializes the current concrete instance of a class which implements 
+     * this interface to an XML file
      * 
-     * @param filename
-     * @return
-     * @throws ConfigException 
+     * @param filename The name of the file to produce from the current instance
+     * @return a File object which points to the newly created file
+     * @throws ConfigException A Configamajig specific exception
      */
     public default File toXmlFile(String filename) throws ConfigException {
         return toFile(filename, new XmlMapper(new XmlFactory()));
     }
 
    /**
-     * Will pull the configuration file of the specified class based on a file
+     * Will read the configuration file of the specified class based on a file
      * path specified as system property "config.file"
      *
      * @param <T> The concrete class implementing the Configamajig interface
      * @param T The concrete class implementing the Configamajig interface
      * @return A new instance of the specified class (T)
-     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig
-     * specific exception
+     * @throws ConfigException A Configamajig specific exception
      */
     public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T)
             throws ConfigException {
@@ -166,28 +170,35 @@ public interface Configamajig {
         return fromJsonFile(T, System.getProperty("config.file"));
     }
 
-    /**
-     * 
-     * @param <T>
-     * @param T
-     * @param filename
-     * @return
-     * @throws ConfigException 
+   /**
+     * Will read the configuration file of the specified class based on the 
+     * path specified in the filename parameter
+     *
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param filename The path to the file from which the configuration should
+     * be read
+     * @return A new instance of the specified class (T)
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, String filename) 
+    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, 
+            String filename) 
             throws ConfigException {
         return fromJsonFile(T, new File(filename));
     }
     
     /**
+     * Will read the configuration file of the specified class based on the 
+     * file specified in the file parameter
      *
-     * @param <T>
-     * @param T
-     * @param file
-     * @return
-     * @throws ConfigException
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param file The file from which the configuration should be read
+     * @return A new instance of the specified class (T)
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, 
+            File file) throws ConfigException {
         if (file.exists() && file.canRead()) {
             return fromFile(T, file, new ObjectMapper(new JsonFactory()));
         } else {
@@ -196,24 +207,25 @@ public interface Configamajig {
     }
 
     /**
+     * Serializes the current concrete instance of a class which implements 
+     * this interface to a JSON file
      * 
-     * @param filename
-     * @return
-     * @throws ConfigException 
+     * @param filename The name of the file to produce from the current instance
+     * @return a File object which points to the newly created file
+     * @throws ConfigException A Configamajig specific exception
      */
     public default File toJsonFile(String filename) throws ConfigException {
         return toFile(filename, new ObjectMapper(new JsonFactory()));
     }
 
     /**
-     * Will pull the configuration file of the specified class based on a file
+     * Will read the configuration file of the specified class based on a file
      * path specified as system property "config.file"
      *
      * @param <T> The concrete class implementing the Configamajig interface
      * @param T The concrete class implementing the Configamajig interface
      * @return A new instance of the specified class (T)
-     * @throws com.robotaccomplice.configamajig.ConfigException A Configamajig
-     * specific exception
+     * @throws ConfigException A Configamajig specific exception
      */
     public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T)
             throws ConfigException {
@@ -225,27 +237,34 @@ public interface Configamajig {
     }
 
     /**
-     * 
-     * @param <T>
-     * @param T
-     * @param filename
-     * @return
-     * @throws ConfigException 
+     * Will read the configuration file of the specified class based on a file
+     * path specified in the parameter filename
+     *
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param filename The path to the file from which the configuration should
+     * be read
+     * @return A new instance of the specified class (T)
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, String filename)
+    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, 
+            String filename)
             throws ConfigException {
         return fromYamlFile(T, new File(filename));
     }
 
     /**
+     * Will read the configuration file of the specified class based on a file
+     * specified in the parameter file
      *
-     * @param <T>
-     * @param T
-     * @param file
-     * @return
-     * @throws ConfigException
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param file The file from which the configuration should be read
+     * @return A new instance of the specified class (T)
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, 
+            File file) throws ConfigException {
         if (file.exists() && file.canRead()) {
             return fromFile(T, file, new ObjectMapper(new YAMLFactory()));
         } else {
@@ -254,23 +273,30 @@ public interface Configamajig {
     }
 
     /**
+     * Serializes the current concrete instance of a class which implements 
+     * this interface to a YAML file
      * 
-     * @param filename
-     * @return
-     * @throws ConfigException 
+     * @param filename The name of the file to produce from the current instance
+     * @return a File object which points to the newly created file
+     * @throws ConfigException A Configamajig specific exception
      */
     public default File toYamlFile(String filename) throws ConfigException {
         return toFile(filename, new ObjectMapper(new YAMLFactory()));
     }
 
     /**
+     * Serializes the current concrete instance of a class which implements 
+     * this interface to a file of the type identified within the specified
+     * ObjectMapper (mapper)
      * 
-     * @param filename
-     * @param mapper
-     * @return
-     * @throws ConfigException 
+     * @param filename The name of the file to produce from the current instance
+     * @param mapper The ObjectMapper responsible for serializing the Configuration
+     * to a file
+     * @return a File object which points to the newly created file
+     * @throws ConfigException A Configamajig specific exception
      */
-    public default File toFile(String filename, ObjectMapper mapper) throws ConfigException {
+    public default File toFile(String filename, ObjectMapper mapper) 
+            throws ConfigException {
         try {
             File file = new File(filename);
             mapper.enable(SerializationFeature.INDENT_OUTPUT);
@@ -284,14 +310,19 @@ public interface Configamajig {
     
     /**
      *
-     * @param <T>
-     * @param T
-     * @param file
-     * @param mapper
-     * @return
-     * @throws ConfigException
+     * Will read the configuration file of the specified class based on a file
+     * specified in the parameter file
+     *
+     * @param <T> The concrete class implementing the Configamajig interface
+     * @param T The concrete class implementing the Configamajig interface
+     * @param file The file from which the configuration should be read
+     * @param mapper The ObjectMapper responsible for deserializing the Configuration
+     * from the specified file
+     * @return A new instance of the specified class (T)
+     * @throws ConfigException A Configamajig specific exception
      */
-    public static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file, ObjectMapper mapper) throws ConfigException {
+    public static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, 
+            File file, ObjectMapper mapper) throws ConfigException {
         String filename = file.getAbsolutePath();
         
         try {
