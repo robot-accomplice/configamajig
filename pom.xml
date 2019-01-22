@@ -38,7 +38,7 @@
     <developers>
         <developer>
             <name>Jonathan Machen</name>
-            <email>jmachen@robotaccomplice.com</email>
+            <email>jon.machen@robotaccomplice.com</email>
             <organization>Robot Accomplice</organization>
             <organizationUrl>https://github.com/vermicious/configamajig</organizationUrl>
         </developer>
@@ -86,8 +86,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.0</version>
                 <configuration>
-                    <source>1.10</source>
-                    <target>1.10</target>
+                    <source>1.8</source>
+                    <target>1.7</target>
                     <showDeprecation>true</showDeprecation>
                     <compilerArgument>-Xlint:unchecked</compilerArgument>
                 </configuration>
