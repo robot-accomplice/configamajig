@@ -18,8 +18,6 @@ package com.robotaccomplice.configamajig;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -30,8 +28,7 @@ import junit.framework.TestSuite;
  */
 public class ConfigReadWriteTest extends TestCase {
 
-    private final static Logger LOG = Logger.getLogger("TEST");
-    private final static boolean CLEANUP = Boolean.parseBoolean(System.getProperty("testCleanup", "false"));
+    private final static boolean CLEANUP = Boolean.parseBoolean(System.getProperty("testCleanup", "true"));
 
     /**
      * Create the test case
@@ -51,6 +48,7 @@ public class ConfigReadWriteTest extends TestCase {
     
     /**
      * 
+     * @return The current TestConfig
      */
     public TestConfig buildConfig() {
         TestConfig config = new TestConfig();
@@ -67,15 +65,12 @@ public class ConfigReadWriteTest extends TestCase {
     }
 
     /**
-     *
+     * Read/write test for JSON files
      */
     public void testJsonConfigWriteAndRead() {
-        System.out.println("*** JSON Read/Write config file test");
+        System.out.println("\n\n*** JSON Read/Write config file test");
         File toFile = new File("test.json");
-
-        if (toFile.exists()) {
-            toFile.delete();
-        }
+        if (toFile.exists())toFile.delete();
 
         try {
             toFile.createNewFile();
@@ -95,25 +90,21 @@ public class ConfigReadWriteTest extends TestCase {
             assertTrue(config.equals(fromFile));
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
-            LOG.log(Level.SEVERE, e.getMessage(), e);
+            System.err.println(e.getMessage());
+            e.printStackTrace(System.err);
             throw new RuntimeException(e);
-        }
-
-        if (CLEANUP && toFile.exists()) {
-            toFile.delete();
+        } finally {
+            if (CLEANUP && toFile.exists()) toFile.delete();
         }
     }
 
     /**
-     * 
+     * Read/write test for YAML files
      */
     public void testYamlConfigWriteAndRead() {
-        System.out.println("*** Yaml Read/Write config file test");
+        System.out.println("\n\n*** Yaml Read/Write config file test");
         File toFile = new File("test.yml");
-
-        if (toFile.exists()) {
-            toFile.delete();
-        }
+        if (toFile.exists()) toFile.delete();
 
         try {
             toFile.createNewFile();
@@ -133,35 +124,30 @@ public class ConfigReadWriteTest extends TestCase {
             assertTrue(config.equals(fromFile));
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
-            LOG.log(Level.SEVERE, e.getMessage(), e);
+            System.err.println(e.getMessage());
+            e.printStackTrace(System.err);
             throw new RuntimeException(e);
-        }
-
-
-        if (CLEANUP && toFile.exists()) {
-            toFile.delete();
+        } finally {
+            if (CLEANUP && toFile.exists()) toFile.delete();
         }
     }
     
     /**
-     *
+     * Read/write test for XML files
      */
     public void testXmlConfigWriteAndRead() {
-        System.out.println("*** XML Read/Write config file test");
-        File testXml = new File("test.xml");
-
-        if (testXml.exists()) {
-            testXml.delete();
-        }
+        System.out.println("\n\n*** XML Read/Write config file test");
+        File toFile = new File("test.xml");
+        if (toFile.exists()) toFile.delete();
 
         try {
-            testXml.createNewFile();
+            toFile.createNewFile();
             TestConfig config = buildConfig();
             
-            config.toXmlFile(testXml.getAbsolutePath());
+            config.toXmlFile(toFile.getAbsolutePath());
             
             TestConfig fromFile = Configamajig.fromXmlFile(TestConfig.class,
-                    testXml.getAbsolutePath());
+                    toFile.getAbsolutePath());
 
             System.out.println("*** to file: ");
             System.out.println(config.toString());
@@ -172,13 +158,11 @@ public class ConfigReadWriteTest extends TestCase {
             assertTrue(config.equals(fromFile));
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
-            LOG.log(Level.SEVERE, e.getMessage(), e);
+            System.err.println(e.getMessage());
+            e.printStackTrace(System.err);
             throw new RuntimeException(e);
-        }
-
-
-        if (CLEANUP && testXml.exists()) {
-            testXml.delete();
+        } finally {
+            if (CLEANUP && toFile.exists()) toFile.delete();
         }
     }
 }
