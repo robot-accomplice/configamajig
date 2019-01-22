@@ -41,35 +41,36 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
 
     public final static int DEFAULT_INTERVAL = 60000;
 
-    private final File _f;
-    private final ConfigEventHandler _ceh;
-    private final int _interval;
-    private boolean _keepWatching = true;
+    private final File file;
+    private final ConfigEventHandler configEventHandler;
+    private final int interval;
+    private boolean keepWatching = true;
 
     /**
      * Instantiates a new instance of ConfigFileWatcher
      *
-     * @param f The file to watch
-     * @param ceh The event handler that will be notified when a change is
-     * detected
+     * @param file The file to watch
+     * @param configEventHandler The event handler that will be notified when a 
+     * change is detected
      * @param interval The frequency (in milliseconds) to check for file changes
      */
-    public ConfigFileWatcher(File f, ConfigEventHandler ceh, int interval) {
-        _f = f;
-        _ceh = ceh;
-        _interval = interval;
+    public ConfigFileWatcher(File file, ConfigEventHandler configEventHandler, 
+            int interval) {
+        this.file = file;
+        this.configEventHandler = configEventHandler;
+        this.interval = interval;
     }
 
     /**
      * Instantiates a new instance of ConfigFileWatcher using the default
      * interval of 1 minute
      *
-     * @param f The file to watch
-     * @param ceh The event handler that will be notified when a change is
-     * detected
+     * @param file The file to watch
+     * @param configEventHandler The event handler that will be notified when a 
+     * change is detected
      */
-    public ConfigFileWatcher(File f, ConfigEventHandler ceh) {
-        this(f, ceh, DEFAULT_INTERVAL);
+    public ConfigFileWatcher(File file, ConfigEventHandler configEventHandler) {
+        this(file, configEventHandler, DEFAULT_INTERVAL);
     }
 
     /**
@@ -80,7 +81,7 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
         Thread.currentThread().setName("ConfigFileWatcher");
 
         try {
-            Path p = Paths.get(_f.getPath());
+            Path p = Paths.get(this.file.getPath());
             Path parent = p.getParent();
 
             if (Files.isDirectory(parent, LinkOption.NOFOLLOW_LINKS)) {
@@ -88,9 +89,9 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
                 parent.register(w, StandardWatchEventKinds.ENTRY_MODIFY);
 
                 WatchKey wKey = null;
-                while (_keepWatching) {
+                while (this.keepWatching) {
                     try {
-                        wKey = w.poll(_interval, TimeUnit.MILLISECONDS);
+                        wKey = w.poll(this.interval, TimeUnit.MILLISECONDS);
                     } catch (InterruptedException ie) {
                         // interrupted while waiting for poll to return
                         // do nothing and let the loop try the invocation again
@@ -108,7 +109,9 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
                             Path filename = dir.resolve(ev.context());
 
                             if (filename.toRealPath().equals(p.toRealPath())) {
-                                _ceh.configModified(filename.toFile());
+                                this.configEventHandler.configModified(
+                                        filename.toFile()
+                                );
                             }
                         }
 
@@ -126,10 +129,10 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
     }
 
     /**
-     *
+     * Toggles the keepWatching flag which stops that watch loop
      */
     @Override
     public void close() {
-        _keepWatching = false;
+        this.keepWatching = false;
     }
 }
