@@ -145,7 +145,7 @@ public class ConfigReadWriteTest extends TestCase {
             
             config.toXmlFile(toFile.getAbsolutePath());
             
-            TestConfig fromFile = Configamajig.fromXmlFile(TestConfig.class, testXml.getAbsolutePath());
+            TestConfig fromFile = Configamajig.fromXmlFile(TestConfig.class, toFile.getAbsolutePath());
 
             System.out.println("*** to file: ");
             System.out.println(config.toString());
