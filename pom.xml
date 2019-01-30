@@ -21,7 +21,7 @@
     
     <groupId>com.robotaccomplice</groupId>
     <artifactId>configamajig</artifactId>
-    <version>1.1.1</version>
+    <version>1.1.2</version>
     <packaging>jar</packaging>
 
     <name>Configamajig</name>
@@ -38,7 +38,7 @@
     <developers>
         <developer>
             <name>Jonathan Machen</name>
-            <email>jon.machen@robotaccomplice.com</email>
+            <email>jmachen@robotaccomplice.com</email>
             <organization>Robot Accomplice</organization>
             <organizationUrl>https://github.com/vermicious/configamajig</organizationUrl>
         </developer>
@@ -53,7 +53,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.target>1.7</maven.compiler.target>
         <github.global.server>github</github.global.server>
     </properties>
 
