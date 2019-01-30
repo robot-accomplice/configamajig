@@ -104,7 +104,8 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
                                 continue;
                             }
 
-                            WatchEvent<Path> ev = (WatchEvent<Path>) event;
+                            @SuppressWarnings("unchecked") // can only ever be Path
+                            WatchEvent<Path> ev = (WatchEvent<Path>)event;
                             Path dir = (Path) wKey.watchable();
                             Path filename = dir.resolve(ev.context());
 
@@ -129,7 +130,7 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
     }
 
     /**
-     * Toggles the keepWatching flag which stops that watch loop
+     * Toggles the keepWatching flag which stops the watch loop
      */
     @Override
     public void close() {
