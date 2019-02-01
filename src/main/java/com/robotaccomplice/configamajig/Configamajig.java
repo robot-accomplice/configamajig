@@ -31,7 +31,7 @@ import java.io.IOException;
  *
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
-public interface Configamajig {
+interface Configamajig {
 
     /**
      * An abstract method to facilitate implementation specific configuration
@@ -40,7 +40,7 @@ public interface Configamajig {
      * @return Boolean representing whether or not the current configuration passed implementation specific validation
      * @throws ConfigException if you prefer to throw an exception for invalid configs in lieu of returning a boolean
      */
-    public boolean isValid() throws ConfigException;
+    boolean isValid() throws ConfigException;
     
     /**
      * A utility method for pulling version, vendor, and spec title values from
@@ -50,7 +50,7 @@ public interface Configamajig {
      * @param c The class for which you want to return manifest details
      * @return String representation of select manifest details (package name, vendor, and version)
      */
-    public static String fetchDetailsFromManifest(Class<? extends Configamajig> c) {
+    static String fetchDetailsFromManifest(Class<? extends Configamajig> c) {
         Package objectPackage = c.getPackage();
 
         String name = objectPackage.getSpecificationTitle();
@@ -80,7 +80,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file property is not found or if we are unable to deserialize the file to 
      * the specified class
      */
-    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T)
+    static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T)
             throws ConfigException {
         if (System.getProperty("config.file") == null) {
             throw new ConfigException("config.file property not specified!");
@@ -101,7 +101,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to 
      * the specified class
      */
-    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, String filename)
+    static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, String filename)
             throws ConfigException {
         return fromXmlFile(T, new File(filename));
     }
@@ -115,7 +115,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+    static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         return fromFile(T, file, new XmlMapper(new XmlFactory()));
     }
     
@@ -127,7 +127,7 @@ public interface Configamajig {
      * @return the file to which we serialized the given config
      * @throws ConfigException thrown if we are unable to create the file or if deserialization fails
      */
-    public static <T extends Configamajig> File toXmlFile(String filename, T config) throws ConfigException {
+    static <T extends Configamajig> File toXmlFile(String filename, T config) throws ConfigException {
         return toFile(filename, config, new XmlMapper(new XmlFactory()));
     }
 
@@ -138,7 +138,7 @@ public interface Configamajig {
      * @return the file to which we serialized the given config
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public default <T extends Configamajig> File toXmlFile(String filename) throws ConfigException {
+    default <T extends Configamajig> File toXmlFile(String filename) throws ConfigException {
         return Configamajig.toXmlFile(filename, this);
     }
     
@@ -152,7 +152,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T)
+    static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T)
             throws ConfigException {
         if (System.getProperty("config.file") == null) {
             throw new ConfigException("config.file property not specified!");
@@ -171,7 +171,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, String filename) 
+    static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, String filename) 
             throws ConfigException {
         return fromJsonFile(T, new File(filename));
     }
@@ -185,7 +185,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+    static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         if (file.exists() && file.canRead()) {
             return fromFile(T, file, new ObjectMapper(new JsonFactory()));
         } else {
@@ -201,7 +201,7 @@ public interface Configamajig {
      * @return the file to which the specified configuration was serialized
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public static <T extends Configamajig> File toJsonFile(String filename, T config) throws ConfigException {
+    static <T extends Configamajig> File toJsonFile(String filename, T config) throws ConfigException {
         return toFile(filename, config, new ObjectMapper(new JsonFactory()));
     }
 
@@ -212,7 +212,7 @@ public interface Configamajig {
      * @return the file to which the specified configuration was serialized
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public default <T extends Configamajig> File toJsonFile(String filename) throws ConfigException {
+    default <T extends Configamajig> File toJsonFile(String filename) throws ConfigException {
         return Configamajig.toJsonFile(filename, this);
     }
     
@@ -226,7 +226,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T) throws ConfigException {
+    static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T) throws ConfigException {
         if (System.getProperty("config.file") == null) {
             throw new ConfigException("config.file property not specified!");
         }
@@ -244,7 +244,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, String filename)
+    static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, String filename)
             throws ConfigException {
         return fromYamlFile(T, new File(filename));
     }
@@ -259,7 +259,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+    static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         if (file.exists() && file.canRead()) {
             return fromFile(T, file, new ObjectMapper(new YAMLFactory()));
         } else {
@@ -275,7 +275,7 @@ public interface Configamajig {
      * @return the file to which the specified configuration was serialized
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public static <T extends Configamajig> File toYamlFile(String filename, T config) throws ConfigException {
+    static <T extends Configamajig> File toYamlFile(String filename, T config) throws ConfigException {
         return toFile(filename, config, new ObjectMapper(new YAMLFactory()));
     }
     
@@ -286,7 +286,7 @@ public interface Configamajig {
      * @return the file to which the specified configuration was serialized
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public default <T extends Configamajig> File toYamlFile(String filename) throws ConfigException {
+    default <T extends Configamajig> File toYamlFile(String filename) throws ConfigException {
         return Configamajig.toYamlFile(filename, this);
     }
     
@@ -298,7 +298,7 @@ public interface Configamajig {
      * @return the file to which the specified configuration was serialized
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public default <T extends Configamajig> File toFile(String filename, ObjectMapper mapper) throws ConfigException {
+    default <T extends Configamajig> File toFile(String filename, ObjectMapper mapper) throws ConfigException {
         return Configamajig.toFile(filename, this, mapper);
     }
 
@@ -311,7 +311,7 @@ public interface Configamajig {
      * @return the file to which the specified configuration was serialized
      * @throws ConfigException thrown if we are unable to create the file or if serialization fails
      */
-    public static <T extends Configamajig> File toFile(String filename, T config, ObjectMapper mapper) throws ConfigException {
+    static <T extends Configamajig> File toFile(String filename, T config, ObjectMapper mapper) throws ConfigException {
         try {
             File file = new File(filename);
             mapper.enable(SerializationFeature.INDENT_OUTPUT);
@@ -333,7 +333,7 @@ public interface Configamajig {
      * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
      * specified class
      */
-    public static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file, ObjectMapper mapper) throws ConfigException {
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file, ObjectMapper mapper) throws ConfigException {
         String filename = file.getAbsolutePath();
         
         try {
