@@ -25,10 +25,9 @@ import java.io.File;
 public interface ConfigEventHandler {
 
     /**
-     * Notifies a concrete implementation of the handler that the referenced
-     * watched file was modified
+     * Notifies a concrete implementation of the handler that the referenced watched file was modified
      *
-     * @param f the file to watch
+     * @param file the file to watch
      */
-    public void configModified(File f);
+    void configModified(File file);
 }
