@@ -22,6 +22,8 @@ package com.robotaccomplice.configamajig;
  */
 public class ConfigException extends Exception {
 
+    private static final long serialVersionUID = 1L;
+
     /**
      * Initialize with a message
      *
@@ -34,8 +36,7 @@ public class ConfigException extends Exception {
 
     /**
      *
-     * @param t A throwable you wish to attach to a new instance of the
-     * exception
+     * @param t A throwable you wish to attach to a new instance of the exception
      */
     public ConfigException(Throwable t) {
         super(t);
@@ -43,8 +44,7 @@ public class ConfigException extends Exception {
 
     /**
      *
-     * @param message An error message you wish to include with a new instance
-     * of the exception
+     * @param message An error message you wish to include with a new instance of the exception
      * @param t A throwable you wish to attach to a new instance of the
      * exception
      */
