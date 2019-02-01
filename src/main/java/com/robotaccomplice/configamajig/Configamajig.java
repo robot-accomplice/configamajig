@@ -31,7 +31,7 @@ import java.io.IOException;
  *
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
-interface Configamajig {
+public interface Configamajig {
 
     /**
      * An abstract method to facilitate implementation specific configuration
