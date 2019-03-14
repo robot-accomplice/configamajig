@@ -19,7 +19,7 @@ Jon Machen (@vermicious and @jmachen)
 <dependency>
     <groupId>com.robotaccomplice</groupId>
     <artifactId>configamajig</artifactId>
-    <version>1.1.1</version>
+    <version>1.1.2</version>
 </dependency>
 ```
 
