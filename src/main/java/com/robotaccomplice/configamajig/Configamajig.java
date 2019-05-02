@@ -324,6 +324,58 @@ public interface Configamajig {
     }
     
     /**
+     * Attempts to determine the file type based on the file extension
+     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param filePath A string representing the path to an existing file which contains a configuration matching the object definition in class T
+     * @return the deserialized instance of the specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
+     * specified class
+     */
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, String filePath) throws ConfigException {
+        return fromFile(T, new File(filePath));
+    }
+    
+    /**
+     * Attempts to determine the file type based on the file extension
+     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param file An existing file which contains a configuration matching the object definition in class T
+     * @return the deserialized instance of the specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
+     * specified class
+     */
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file) throws ConfigException {
+        String filePath = file.getAbsolutePath();
+        
+        if(file == null) {
+            throw new ConfigException("Filepath is null.");
+        } else if(filePath.endsWith(".yaml") || filePath.endsWith(".yml")) {
+            return fromYamlFile(T, file);
+        } else if(filePath.endsWith(".json")) {
+            return Configamajig.fromJsonFile(T, file);
+        } else if(filePath.endsWith(".xml")) {
+            return Configamajig.fromXmlFile(T, file);
+        } else {
+            throw new ConfigException("Unsupported file type: " + filePath);
+        }    
+    }
+    
+    /**
+     * 
+     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param filePath A string representing the path to an existing file which contains a configuration matching the object definition in class T
+     * @param mapper The ObjectMapper to be used for deserialization
+     * @return the deserialized instance of the specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
+     * specified class
+     */
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, String filePath, ObjectMapper mapper) throws ConfigException {
+        return fromFile(T, new File(filePath), mapper);
+    }
+    
+    /**
      *
      * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
      * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
