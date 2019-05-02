@@ -162,4 +162,48 @@ public class ConfigReadWriteTest extends TestCase {
             if (CLEANUP && toFile.exists()) toFile.delete();
         }
     }
+    
+    /**
+     * Tests that the fromFile method properly detects the file extension
+     */
+    public void testFromFileExtensionDetection() {
+        System.out.println("\n\n*** File extension detection");
+        File xmlFile = new File("test.xml");
+        if (xmlFile.exists()) xmlFile.delete();
+        File ymlFile = new File("test.yml");
+        if (ymlFile.exists()) ymlFile.delete();
+        File yamlFile = new File("test.yaml");
+        if (yamlFile.exists()) yamlFile.delete();
+        File jsonFile = new File("test.json");
+        if (jsonFile.exists()) jsonFile.delete();
+
+        try {
+            TestConfig config = buildConfig();
+            
+            config.toXmlFile(xmlFile.getAbsolutePath());
+            config.toYamlFile(ymlFile.getAbsolutePath());
+            config.toYamlFile(yamlFile.getAbsolutePath());
+            config.toJsonFile(jsonFile.getAbsolutePath());
+            
+            TestConfig fromFile = Configamajig.fromFile(TestConfig.class, xmlFile.getAbsolutePath());
+            assertNotNull(fromFile);
+            
+            fromFile = Configamajig.fromFile(TestConfig.class, ymlFile.getAbsolutePath());
+            assertNotNull(fromFile);
+
+            fromFile = Configamajig.fromFile(TestConfig.class, yamlFile.getAbsolutePath());
+            assertNotNull(fromFile);
+
+            fromFile = Configamajig.fromFile(TestConfig.class, jsonFile.getAbsolutePath());
+            assertNotNull(fromFile);
+        } catch (ConfigException e) {
+            LOG.log(Level.SEVERE, e.getMessage(), e);
+            throw new RuntimeException(e);
+        } finally {
+            if (CLEANUP && xmlFile.exists()) xmlFile.delete();
+            if (CLEANUP && ymlFile.exists()) ymlFile.delete();
+            if (CLEANUP && yamlFile.exists()) yamlFile.delete();
+            if (CLEANUP && jsonFile.exists()) jsonFile.delete();
+        }    
+    }
 }
