@@ -23,7 +23,7 @@ Jon Machen (@vermicious and @jmachen)
 </dependency>
 ```
 # Examples
-The unit test(s) act as examples of working implementations.  You can review these [here](https://gitlab.com/robot_accomplice/configamajig/-/tree/master/src/test/java/com/robotaccomplice/configamajig)
+The unit test(s) act as examples of working implementations.  You can review the [code here](https://gitlab.com/robot_accomplice/configamajig/-/tree/master/src/test/java/com/robotaccomplice/configamajig) and example output [files here](https://gitlab.com/robot_accomplice/configamajig/-/tree/master/src/examples)
 
 # Included Dependencies
 
