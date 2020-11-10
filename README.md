@@ -22,6 +22,8 @@ Jon Machen (@vermicious and @jmachen)
     <version>1.1.2</version>
 </dependency>
 ```
+# Examples
+The unit test(s) act as examples of working implementations.  You can review these [here](https://gitlab.com/robot_accomplice/configamajig/-/tree/master/src/test/java/com/robotaccomplice/configamajig)
 
 # Included Dependencies
 
