@@ -1,0 +1,10 @@
+{
+  "portName" : "COM3",
+  "portSpeed" : 38400,
+  "dataBits" : 8,
+  "parity" : 0,
+  "params" : {
+    "param1" : "value1",
+    "param2" : "value2"
+  }
+}

@@ -1,0 +1,10 @@
+<TestConfig>
+  <portName>COM3</portName>
+  <portSpeed>38400</portSpeed>
+  <dataBits>8</dataBits>
+  <parity>0</parity>
+  <params>
+    <param1>value1</param1>
+    <param2>value2</param2>
+  </params>
+</TestConfig>
