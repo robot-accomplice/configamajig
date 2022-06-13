@@ -37,18 +37,21 @@ public interface Configamajig {
      * An abstract method to facilitate implementation specific configuration
      * validation
      *
-     * @return Boolean representing whether or not the current configuration passed implementation specific validation
-     * @throws ConfigException if you prefer to throw an exception for invalid configs in lieu of returning a boolean
+     * @return Boolean representing whether or not the current configuration passed
+     *         implementation specific validation
+     * @throws ConfigException if you prefer to throw an exception for invalid
+     *                         configs in lieu of returning a boolean
      */
     boolean isValid() throws ConfigException;
-    
+
     /**
      * A utility method for pulling version, vendor, and spec title values from
      * the manifest and returning them as a well formatted string for logging or
      * printing purposes
      *
      * @param c The class for which you want to return manifest details
-     * @return String representation of select manifest details (package name, vendor, and version)
+     * @return String representation of select manifest details (package name,
+     *         vendor, and version)
      */
     static String fetchDetailsFromManifest(Class<? extends Configamajig> c) {
         Package objectPackage = c.getPackage();
@@ -71,14 +74,18 @@ public interface Configamajig {
     }
 
     /**
-     * Will pull the configuration file of the specified class based on a file path specified as system property 
+     * Will pull the configuration file of the specified class based on a file path
+     * specified as system property
      * "config.file"
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param <T> The concrete class implementing the Configamajig interface to
+     *            which you want to deserialize
+     * @param T   The concrete class implementing the Configamajig interface to
+     *            which you want to deserialize
      * @return A new instance of the specified class (T)
-     * @throws ConfigException thrown if the file property is not found or if we are unable to deserialize the file to 
-     * the specified class
+     * @throws ConfigException thrown if the file property is not found or if we are
+     *                         unable to deserialize the file to
+     *                         the specified class
      */
     static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T)
             throws ConfigException {
@@ -90,16 +97,21 @@ public interface Configamajig {
     }
 
     /**
-     * Will pull the configuration file of the specified class based on a file path specified as system property 
+     * Will pull the configuration file of the specified class based on a file path
+     * specified as system property
      * "config.file"
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param filename The name of the existing file which contains a configuration matching the object definition in 
-     * class T
+     * @param <T>      The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param T        The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param filename The name of the existing file which contains a configuration
+     *                 matching the object definition in
+     *                 class T
      * @return A new instance of the specified class (T)
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to 
-     * the specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to
+     *                         the specified class
      */
     static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, String filename)
             throws ConfigException {
@@ -108,24 +120,32 @@ public interface Configamajig {
 
     /**
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param file The file which contains a configuration matching the object definition in class T
+     * @param <T>  The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param T    The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param file The file which contains a configuration matching the object
+     *             definition in class T
      * @return an instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromXmlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         return fromFile(T, file, new XmlMapper(new XmlFactory()));
     }
-    
+
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename the name of the file to which we will serialize the given config
-     * @param config a concrete object (which implements the Configamajig interface) to be serialized
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename the name of the file to which we will serialize the given
+     *                 config
+     * @param config   a concrete object (which implements the Configamajig
+     *                 interface) to be serialized
      * @return the file to which we serialized the given config
-     * @throws ConfigException thrown if we are unable to create the file or if deserialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         deserialization fails
      */
     static <T extends Configamajig> File toXmlFile(String filename, T config) throws ConfigException {
         return toFile(filename, config, new XmlMapper(new XmlFactory()));
@@ -133,24 +153,31 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename the name of the file to which we will serialize the given config
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename the name of the file to which we will serialize the given
+     *                 config
      * @return the file to which we serialized the given config
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     default <T extends Configamajig> File toXmlFile(String filename) throws ConfigException {
         return Configamajig.toXmlFile(filename, this);
     }
-    
-   /**
-     * Will pull the configuration file of the specified class based on a file path specified as system property 
+
+    /**
+     * Will pull the configuration file of the specified class based on a file path
+     * specified as system property
      * "config.file"
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
+     * @param <T> The concrete class implementing the Configamajig interface to
+     *            which you want to deserialize
+     * @param T   The concrete class implementing the Configamajig interface to
+     *            which you want to deserialize
      * @return A new instance of the specified class (T)
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T)
             throws ConfigException {
@@ -163,27 +190,35 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param filename The name of the existing file which contains a configuration matching the object definition in 
-     * class T
+     * @param <T>      The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param T        The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param filename The name of the existing file which contains a configuration
+     *                 matching the object definition in
+     *                 class T
      * @return an instance of the given class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
-    static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, String filename) 
+    static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, String filename)
             throws ConfigException {
         return fromJsonFile(T, new File(filename));
     }
-    
+
     /**
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param file The existing file which contains a configuration matching the object definition in class T
+     * @param <T>  The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param T    The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param file The existing file which contains a configuration matching the
+     *             object definition in class T
      * @return the deserialized instance of the specified class (T)
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromJsonFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         if (file.exists() && file.canRead()) {
@@ -195,11 +230,15 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename The name of the file to which we will serialize the given configuration object
-     * @param config a concrete object (which implements the Configamajig interface) to be serialized
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename The name of the file to which we will serialize the given
+     *                 configuration object
+     * @param config   a concrete object (which implements the Configamajig
+     *                 interface) to be serialized
      * @return the file to which the specified configuration was serialized
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     static <T extends Configamajig> File toJsonFile(String filename, T config) throws ConfigException {
         return toFile(filename, config, new ObjectMapper(new JsonFactory()));
@@ -207,24 +246,29 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename the name of the file to which we will serialize the given configuration
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename the name of the file to which we will serialize the given
+     *                 configuration
      * @return the file to which the specified configuration was serialized
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     default <T extends Configamajig> File toJsonFile(String filename) throws ConfigException {
         return Configamajig.toJsonFile(filename, this);
     }
-    
+
     /**
-     * Will pull the configuration file of the specified class based on a file path specified as system property 
+     * Will pull the configuration file of the specified class based on a file path
+     * specified as system property
      * "config.file"
      *
      * @param <T> The concrete class implementing the Configamajig interface
-     * @param T The concrete class implementing the Configamajig interface
+     * @param T   The concrete class implementing the Configamajig interface
      * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T) throws ConfigException {
         if (System.getProperty("config.file") == null) {
@@ -236,13 +280,17 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param filename The name of the existing file which contains a configuration matching the object definition in 
-     * class T
+     * @param <T>      The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param T        The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param filename The name of the existing file which contains a configuration
+     *                 matching the object definition in
+     *                 class T
      * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, String filename)
             throws ConfigException {
@@ -251,13 +299,17 @@ public interface Configamajig {
 
     /**
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param file The existing file which contains a configuration matching the object definition in 
-     * class T
+     * @param <T>  The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param T    The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param file The existing file which contains a configuration matching the
+     *             object definition in
+     *             class T
      * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromYamlFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         if (file.exists() && file.canRead()) {
@@ -269,34 +321,45 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename The name of the file to which we will serialize the given config
-     * @param config a concrete object (which implements the Configamajig interface) to be serialized
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename The name of the file to which we will serialize the given
+     *                 config
+     * @param config   a concrete object (which implements the Configamajig
+     *                 interface) to be serialized
      * @return the file to which the specified configuration was serialized
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     static <T extends Configamajig> File toYamlFile(String filename, T config) throws ConfigException {
         return toFile(filename, config, new ObjectMapper(new YAMLFactory()));
     }
-    
+
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename the name of the file to which we will serialize the given config
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename the name of the file to which we will serialize the given
+     *                 config
      * @return the file to which the specified configuration was serialized
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     default <T extends Configamajig> File toYamlFile(String filename) throws ConfigException {
         return Configamajig.toYamlFile(filename, this);
     }
-    
+
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename the name of the file to which we will serialize the given config
-     * @param mapper The Jackson ObjectMapper which should be used for serialization
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename the name of the file to which we will serialize the given
+     *                 config
+     * @param mapper   The Jackson ObjectMapper which should be used for
+     *                 serialization
      * @return the file to which the specified configuration was serialized
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     default <T extends Configamajig> File toFile(String filename, ObjectMapper mapper) throws ConfigException {
         return Configamajig.toFile(filename, this, mapper);
@@ -304,12 +367,17 @@ public interface Configamajig {
 
     /**
      * 
-     * @param <T> A generic representation of the concrete class which implements to the Configamajig interface
-     * @param filename the name of the file to which we will serialize the given config
-     * @param config a concrete object (which implements the Configamajig interface) to be serialized
-     * @param mapper The Jackson ObjectMapper which should be used for serialization
+     * @param <T>      A generic representation of the concrete class which
+     *                 implements to the Configamajig interface
+     * @param filename the name of the file to which we will serialize the given
+     *                 config
+     * @param config   a concrete object (which implements the Configamajig
+     *                 interface) to be serialized
+     * @param mapper   The Jackson ObjectMapper which should be used for
+     *                 serialization
      * @return the file to which the specified configuration was serialized
-     * @throws ConfigException thrown if we are unable to create the file or if serialization fails
+     * @throws ConfigException thrown if we are unable to create the file or if
+     *                         serialization fails
      */
     static <T extends Configamajig> File toFile(String filename, T config, ObjectMapper mapper) throws ConfigException {
         try {
@@ -322,72 +390,94 @@ public interface Configamajig {
                     + filename + "\" - " + ioe.getMessage(), ioe);
         }
     }
-    
+
     /**
      * Attempts to determine the file type based on the file extension
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param filePath A string representing the path to an existing file which contains a configuration matching the object definition in class T
+     * 
+     * @param <T>      The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param T        The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param filePath A string representing the path to an existing file which
+     *                 contains a configuration matching the object definition in
+     *                 class T
      * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
-    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, String filePath) throws ConfigException {
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, String filePath)
+            throws ConfigException {
         return fromFile(T, new File(filePath));
     }
-    
+
     /**
      * Attempts to determine the file type based on the file extension
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param file An existing file which contains a configuration matching the object definition in class T
-     * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * 
+     * @param <T>  The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param T    The concrete class implementing the Configamajig interface to
+     *             which you want to deserialize
+     * @param file An existing file which contains a configuration matching the
+     *             object definition in class T
+     * @return Class that extends Configamajig, the deserialized instance of the
+     *         specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
     static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file) throws ConfigException {
         String filePath = file.getAbsolutePath();
-        
-        if(file == null) {
-            throw new ConfigException("Filepath is null.");
-        } else if(filePath.endsWith(".yaml") || filePath.endsWith(".yml")) {
+
+        if (filePath.endsWith(".yaml") || filePath.endsWith(".yml")) {
             return fromYamlFile(T, file);
-        } else if(filePath.endsWith(".json")) {
+        } else if (filePath.endsWith(".json")) {
             return Configamajig.fromJsonFile(T, file);
-        } else if(filePath.endsWith(".xml")) {
+        } else if (filePath.endsWith(".xml")) {
             return Configamajig.fromXmlFile(T, file);
         } else {
             throw new ConfigException("Unsupported file type: " + filePath);
-        }    
+        }
     }
-    
+
     /**
      * 
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param filePath A string representing the path to an existing file which contains a configuration matching the object definition in class T
-     * @param mapper The ObjectMapper to be used for deserialization
+     * @param <T>      The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param T        The concrete class implementing the Configamajig interface to
+     *                 which you want to deserialize
+     * @param filePath A string representing the path to an existing file which
+     *                 contains a configuration matching the object definition in
+     *                 class T
+     * @param mapper   The ObjectMapper to be used for deserialization
      * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
-    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, String filePath, ObjectMapper mapper) throws ConfigException {
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, String filePath, ObjectMapper mapper)
+            throws ConfigException {
         return fromFile(T, new File(filePath), mapper);
     }
-    
+
     /**
      *
-     * @param <T> The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param T The concrete class implementing the Configamajig interface to which you want to deserialize
-     * @param file The existing file which contains a configuration matching the object definition in  class T
+     * @param <T>    The concrete class implementing the Configamajig interface to
+     *               which you want to deserialize
+     * @param T      The concrete class implementing the Configamajig interface to
+     *               which you want to deserialize
+     * @param file   The existing file which contains a configuration matching the
+     *               object definition in class T
      * @param mapper The ObjectMapper to be used for deserialization
      * @return the deserialized instance of the specified class
-     * @throws ConfigException thrown if the file is not found or if we are unable to deserialize the file to the 
-     * specified class
+     * @throws ConfigException thrown if the file is not found or if we are unable
+     *                         to deserialize the file to the
+     *                         specified class
      */
-    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file, ObjectMapper mapper) throws ConfigException {
+    static <T extends Configamajig> T fromFile(Class<? extends Configamajig> T, File file, ObjectMapper mapper)
+            throws ConfigException {
         String filename = file.getAbsolutePath();
-        
+
         try {
             if (file.exists() && file.canRead()) {
                 JavaType type = mapper.getTypeFactory().constructType(T);
