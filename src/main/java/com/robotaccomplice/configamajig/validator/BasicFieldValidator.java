@@ -23,11 +23,10 @@ import java.util.List;
  * @author Jonathan Machen
  */
 public class BasicFieldValidator {
-    
-    
+
     public static final Validation<Object> FIELD_NOT_NULL = BasicValidation.from(s -> s != null);
 
     public static final Validation<String> STRING_NOT_EMPTY = BasicValidation.from(s -> !s.isEmpty());
-    
+
     public static final Validation<List> LIST_NOT_EMPTY = BasicValidation.from(l -> !l.isEmpty());
 }
