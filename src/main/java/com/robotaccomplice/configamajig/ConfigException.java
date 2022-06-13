@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2019 Jonathan Machen <jon.machen@robotaccomplice.com>.
+ * Copyright 2016-2022 Jonathan Machen <jon.machen@robotaccomplice.com>.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ public class ConfigException extends Exception {
      * Initialize with a message
      *
      * @param message An error message you wish to include with a new instance
-     * of the exception
+     *                of the exception
      */
     public ConfigException(String message) {
         super(message);
@@ -44,9 +44,10 @@ public class ConfigException extends Exception {
 
     /**
      *
-     * @param message An error message you wish to include with a new instance of the exception
-     * @param t A throwable you wish to attach to a new instance of the
-     * exception
+     * @param message An error message you wish to include with a new instance of
+     *                the exception
+     * @param t       A throwable you wish to attach to a new instance of the
+     *                exception
      */
     public ConfigException(String message, Throwable t) {
         super(message, t);

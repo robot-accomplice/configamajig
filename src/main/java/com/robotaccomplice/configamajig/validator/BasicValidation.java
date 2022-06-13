@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Jonthan Machen.
+ * Copyright 2022 Jonthan Machen.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,23 +22,23 @@ import java.util.function.Predicate;
  * @author Jonathan Machen
  * @param <FieldType>
  */
-public class BasicValidation <FieldType> implements Validation<FieldType> {
-    
+public class BasicValidation<FieldType> implements Validation<FieldType> {
+
     private final Predicate<FieldType> predicate;
-    
+
     /**
      * 
-     * @param predicate 
+     * @param predicate
      */
     private BasicValidation(Predicate<FieldType> predicate) {
         this.predicate = predicate;
     }
-    
+
     /**
      * 
      * @param <FieldType>
      * @param predicate
-     * @return 
+     * @return
      */
     public static <FieldType> BasicValidation<FieldType> from(Predicate<FieldType> predicate) {
         return new BasicValidation<>(predicate);
@@ -47,7 +47,7 @@ public class BasicValidation <FieldType> implements Validation<FieldType> {
     /**
      * 
      * @param field
-     * @return 
+     * @return
      */
     @Override
     public BasicValidationResult validate(FieldType field) {

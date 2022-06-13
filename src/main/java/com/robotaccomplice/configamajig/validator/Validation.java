@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2019 Jonathan Machen <jon.machen@robotaccomplice.com>.
+ * Copyright 2016-2022 Jonathan Machen <jon.machen@robotaccomplice.com>.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,13 +22,13 @@ package com.robotaccomplice.configamajig.validator;
  */
 @FunctionalInterface
 public interface Validation<FieldType> {
-    
+
     public BasicValidationResult validate(FieldType field);
-    
+
     /**
      * 
      * @param newField
-     * @return 
+     * @return
      */
     default Validation<FieldType> and(Validation<FieldType> newField) {
         return (field) -> {
@@ -36,14 +36,14 @@ public interface Validation<FieldType> {
             return validity.isValid() ? newField.validate(field) : validity;
         };
     }
-    
+
     default Validation<FieldType> or(Validation<FieldType> newField) {
         return (field) -> {
             BasicValidationResult validity = this.validate(field);
             return validity.isValid() ? validity : newField.validate(field);
         };
     }
-    
+
     default Validation<FieldType> xor(Validation<FieldType> newField) {
         return (field) -> {
             BasicValidationResult validity = this.validate(field);
@@ -51,4 +51,3 @@ public interface Validation<FieldType> {
         };
     }
 }
-

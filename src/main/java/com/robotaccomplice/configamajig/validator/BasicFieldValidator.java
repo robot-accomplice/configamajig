@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Jonthan Machen.
+ * Copyright 2022 Jonthan Machen.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
