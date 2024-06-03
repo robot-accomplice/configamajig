@@ -26,14 +26,11 @@ import java.util.Objects;
 public class TestConfig implements Configamajig {
 
     private String portName;
-
     private int portSpeed;
-
     private int dataBits;
-
     private int parity;
-
     private HashMap<String, String> params;
+    private String configFilePath;
 
     /**
      *
@@ -117,6 +114,14 @@ public class TestConfig implements Configamajig {
 
     /**
      *
+     * @param configFilePath
+     */
+    public void setConfigFilePath(String configFilePath) { this.configFilePath = configFilePath; }
+
+    public String getConfigFilePath() { return this.configFilePath; }
+
+    /**
+     *
      * @return @throws ConfigException
      */
     @Override
@@ -141,6 +146,7 @@ public class TestConfig implements Configamajig {
             equals = equals && (cs.getDataBits() == this.getDataBits());
             equals = equals && (cs.getParity() == this.getParity());
             equals = equals && (cs.getParams().equals(this.getParams()));
+            equals = equals && (cs.getParams().equals(this.getConfigFilePath()));
         }
 
         return equals;
@@ -172,6 +178,7 @@ public class TestConfig implements Configamajig {
         sb.append("\nparity    = ").append(this.parity);
         sb.append("\nportName  = ").append(this.portName);
         sb.append("\nportSpeed = ").append(this.portSpeed);
+        sb.append("\nconfigFilePath = ").append(this.configFilePath);
 
         sb.append("\nparams = ");
         params.keySet().forEach((key) -> {
