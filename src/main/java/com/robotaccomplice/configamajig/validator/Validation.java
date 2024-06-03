@@ -18,7 +18,7 @@ package com.robotaccomplice.configamajig.validator;
 /**
  *
  * @author Jonathan Machen {@literal <jonathan.machen@robotaccomplice.com>}
- * @param <FieldType>
+ * @param <FieldType> The generic holding the type of field
  */
 @FunctionalInterface
 public interface Validation<FieldType> {
