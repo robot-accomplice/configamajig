@@ -75,12 +75,12 @@ public class ConfigReadWriteTest {
             TestConfig fromJsonFile = Configamajig.fromJsonFile(TestConfig.class, toFile.getAbsolutePath());
 
             System.out.println("*** Config: ");
-            System.out.println(config.toString());
+            System.out.println(config);
 
             System.out.println("*** from JSON file: ");
-            System.out.println(fromJsonFile.toString());
+            System.out.println(fromJsonFile);
 
-            Assertions.assertTrue(config.equals(fromJsonFile));
+            Assertions.assertEquals(config, fromJsonFile);
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
             LOG.log(Level.SEVERE, e.getMessage(), e);
@@ -110,12 +110,12 @@ public class ConfigReadWriteTest {
             TestConfig fromFile = Configamajig.fromYamlFile(TestConfig.class, toFile.getAbsolutePath());
 
             System.out.println("*** config: ");
-            System.out.println(config.toString());
+            System.out.println(config);
 
             System.out.println("*** yaml file: ");
-            System.out.println(fromFile.toString());
+            System.out.println(fromFile);
 
-            Assertions.assertTrue(config.equals(fromFile));
+            Assertions.assertEquals(config, fromFile);
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
             LOG.log(Level.SEVERE, e.getMessage(), e);
@@ -145,12 +145,12 @@ public class ConfigReadWriteTest {
             TestConfig fromFile = Configamajig.fromXmlFile(TestConfig.class, toFile.getAbsolutePath());
 
             System.out.println("*** to file: ");
-            System.out.println(config.toString());
+            System.out.println(config);
 
             System.out.println("*** from file: ");
-            System.out.println(fromFile.toString());
+            System.out.println(fromFile);
 
-            Assertions.assertTrue(config.equals(fromFile));
+            Assertions.assertEquals(config, fromFile);
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
             LOG.log(Level.SEVERE, e.getMessage(), e);
