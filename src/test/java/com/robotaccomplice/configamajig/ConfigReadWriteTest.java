@@ -72,15 +72,15 @@ public class ConfigReadWriteTest {
 
             config.toJsonFile(toFile.getAbsolutePath());
 
-            TestConfig fromFile = Configamajig.fromJsonFile(TestConfig.class, toFile.getAbsolutePath());
+            TestConfig fromJsonFile = Configamajig.fromJsonFile(TestConfig.class, toFile.getAbsolutePath());
 
-            System.out.println("*** to file: ");
+            System.out.println("*** Config: ");
             System.out.println(config.toString());
 
-            System.out.println("*** from file: ");
-            System.out.println(fromFile.toString());
+            System.out.println("*** from JSON file: ");
+            System.out.println(fromJsonFile.toString());
 
-            Assertions.assertTrue(config.equals(fromFile));
+            Assertions.assertTrue(config.equals(fromJsonFile));
             System.out.println("config contents are equivalent!");
         } catch (ConfigException | IOException e) {
             LOG.log(Level.SEVERE, e.getMessage(), e);
@@ -109,10 +109,10 @@ public class ConfigReadWriteTest {
 
             TestConfig fromFile = Configamajig.fromYamlFile(TestConfig.class, toFile.getAbsolutePath());
 
-            System.out.println("*** to file: ");
+            System.out.println("*** config: ");
             System.out.println(config.toString());
 
-            System.out.println("*** from file: ");
+            System.out.println("*** yaml file: ");
             System.out.println(fromFile.toString());
 
             Assertions.assertTrue(config.equals(fromFile));
@@ -167,26 +167,26 @@ public class ConfigReadWriteTest {
     @Test
     public void testFromFileExtensionDetection() {
         System.out.println("\n\n*** File extension detection");
-        File xmlFile = new File("test.xml");
+        File xmlFile = new File("unit_test.xml");
         if (xmlFile.exists())
             xmlFile.delete();
-        File ymlFile = new File("test.yml");
+        File ymlFile = new File("unit_test.yml");
         if (ymlFile.exists())
             ymlFile.delete();
-        File yamlFile = new File("test.yaml");
+        File yamlFile = new File("unit_test.yaml");
         if (yamlFile.exists())
             yamlFile.delete();
-        File jsonFile = new File("test.json");
+        File jsonFile = new File("unit_test.json");
         if (jsonFile.exists())
             jsonFile.delete();
 
         try {
             TestConfig config = buildConfig();
 
+            config.toJsonFile(jsonFile.getAbsolutePath());
             config.toXmlFile(xmlFile.getAbsolutePath());
             config.toYamlFile(ymlFile.getAbsolutePath());
             config.toYamlFile(yamlFile.getAbsolutePath());
-            config.toJsonFile(jsonFile.getAbsolutePath());
 
             TestConfig fromFile = Configamajig.fromFile(TestConfig.class, xmlFile.getAbsolutePath());
             Assertions.assertNotNull(fromFile);
