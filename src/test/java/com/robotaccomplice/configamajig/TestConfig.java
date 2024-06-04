@@ -33,7 +33,6 @@ public class TestConfig implements Configamajig {
     private int portSpeed;
     private int dataBits;
     private int parity;
-    private final boolean valid = true;
     private HashMap<String, String> params;
     private String configFilePath;
 
@@ -135,7 +134,7 @@ public class TestConfig implements Configamajig {
      */
     @Override
     public boolean isValid() throws ConfigException {
-        return valid;
+        return true;
     }
 
     /**
@@ -147,9 +146,7 @@ public class TestConfig implements Configamajig {
     public boolean equals(Object o) {
         boolean equals = false;
 
-        if (o instanceof TestConfig) {
-            TestConfig cs = (TestConfig) o;
-
+        if (o instanceof TestConfig cs) {
             equals = cs.getConfigFilePath().equals(this.getConfigFilePath());
             equals = equals && cs.getPortName().equals(this.getPortName());
             equals = equals && (cs.getPortSpeed() == this.getPortSpeed());
@@ -190,9 +187,7 @@ public class TestConfig implements Configamajig {
         sb.append("\nportSpeed = ").append(this.portSpeed);
 
         sb.append("\nparams = ");
-        params.keySet().forEach((key) -> {
-            sb.append("\n\t").append(key).append(" : ").append(params.get(key));
-        });
+        params.keySet().forEach((key) -> sb.append("\n\t").append(key).append(" : ").append(params.get(key)));
 
         return sb.toString();
     }
