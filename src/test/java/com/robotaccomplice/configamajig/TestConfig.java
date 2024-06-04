@@ -16,6 +16,8 @@
 package com.robotaccomplice.configamajig;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonRootName;
+
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -24,6 +26,7 @@ import java.util.Objects;
  * @author jmachen
  */
 @JsonIgnoreProperties(value = { "valid" })
+@JsonRootName("config")
 public class TestConfig implements Configamajig {
 
     private String portName;
