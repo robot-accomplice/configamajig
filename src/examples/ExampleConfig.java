@@ -15,7 +15,7 @@
  */
 package com.robotaccomplice.configamajig;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonRoot;
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -23,6 +23,7 @@ import java.util.Objects;
  *
  * @author jmachen
  */
+@JsonRoot{"config"}
 public class TestConfig implements Configamajig {
 
     private String portName;
@@ -114,10 +115,14 @@ public class TestConfig implements Configamajig {
 
     /**
      *
-     * @param configFilePath
+     * @param configFilePath path to the configuration file as a String
      */
     public void setConfigFilePath(String configFilePath) { this.configFilePath = configFilePath; }
 
+    /**
+     *
+     * @return path to the configuration file as a String
+     */
     public String getConfigFilePath() { return this.configFilePath; }
 
     /**
