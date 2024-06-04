@@ -22,6 +22,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.dataformat.xml.XmlFactory;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+
 import java.io.File;
 import java.io.IOException;
 
@@ -43,6 +44,17 @@ public interface Configamajig {
      *                         configs in lieu of returning a boolean
      */
     boolean isValid() throws ConfigException;
+
+    /**
+     * Mandatory getter for retrieving the path to the config file as set by the interface
+     * @return
+     */
+    String getConfigFilePath();
+
+    /**
+     * Mandatory setter for assigning the path to the config file as determined by the interface
+     */
+    void setConfigFilePath(String configFilePath);
 
     /**
      * A utility method for pulling version, vendor, and spec title values from
@@ -148,6 +160,7 @@ public interface Configamajig {
      *                         deserialization fails
      */
     static <T extends Configamajig> File toXmlFile(String filename, T config) throws ConfigException {
+        config.setConfigFilePath(filename);
         return toFile(filename, config, new XmlMapper(new XmlFactory()));
     }
 
@@ -162,6 +175,7 @@ public interface Configamajig {
      *                         serialization fails
      */
     default <T extends Configamajig> File toXmlFile(String filename) throws ConfigException {
+        this.setConfigFilePath(filename);
         return Configamajig.toXmlFile(filename, this);
     }
 
@@ -241,6 +255,7 @@ public interface Configamajig {
      *                         serialization fails
      */
     static <T extends Configamajig> File toJsonFile(String filename, T config) throws ConfigException {
+        config.setConfigFilePath(filename);
         return toFile(filename, config, new ObjectMapper(new JsonFactory()));
     }
 
@@ -255,6 +270,7 @@ public interface Configamajig {
      *                         serialization fails
      */
     default <T extends Configamajig> File toJsonFile(String filename) throws ConfigException {
+        this.setConfigFilePath(filename);
         return Configamajig.toJsonFile(filename, this);
     }
 
@@ -332,6 +348,7 @@ public interface Configamajig {
      *                         serialization fails
      */
     static <T extends Configamajig> File toYamlFile(String filename, T config) throws ConfigException {
+        config.setConfigFilePath(filename);
         return toFile(filename, config, new ObjectMapper(new YAMLFactory()));
     }
 
@@ -346,6 +363,7 @@ public interface Configamajig {
      *                         serialization fails
      */
     default <T extends Configamajig> File toYamlFile(String filename) throws ConfigException {
+        this.setConfigFilePath(filename);
         return Configamajig.toYamlFile(filename, this);
     }
 
@@ -362,6 +380,7 @@ public interface Configamajig {
      *                         serialization fails
      */
     default <T extends Configamajig> File toFile(String filename, ObjectMapper mapper) throws ConfigException {
+        this.setConfigFilePath(filename);
         return Configamajig.toFile(filename, this, mapper);
     }
 
@@ -483,6 +502,7 @@ public interface Configamajig {
                 JavaType type = mapper.getTypeFactory().constructType(T);
                 T config = mapper.readValue(file, type);
                 if (config.isValid()) {
+                    config.setConfigFilePath(file.getAbsolutePath());
                     return config;
                 } else {
                     throw new ConfigException("Configuration file is invalid.");

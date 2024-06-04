@@ -20,7 +20,7 @@ import java.util.function.Predicate;
 /**
  *
  * @author Jonathan Machen
- * @param <FieldType>
+ * @param <FieldType> The generic holding the type of field
  */
 public class BasicValidation<FieldType> implements Validation<FieldType> {
 
