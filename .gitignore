@@ -1,1 +1,10 @@
-/nb-configuration.xml
+nb-configuration.xml
+dependency-reduced-pom.xml
+target
+.vscode
+.gitignore
+/test.yaml
+/test.yml
+/test.xml
+/test.json
+.idea

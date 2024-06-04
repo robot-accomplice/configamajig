@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2019 Jonathan Machen <jon.machen@robotaccomplice.com>.
+ * Copyright 2016-2022 Jonathan Machen <jon.machen@robotaccomplice.com>.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,16 +27,12 @@ import java.util.Objects;
 public class TestConfig implements Configamajig {
 
     private String portName;
-
     private int portSpeed;
-
     private int dataBits;
-
     private int parity;
-
     private final boolean valid = true;
-
     private HashMap<String, String> params;
+    private String configFilePath;
 
     /**
      *
@@ -120,6 +116,18 @@ public class TestConfig implements Configamajig {
 
     /**
      *
+     * @param configFilePath
+     */
+    public void setConfigFilePath(String configFilePath) { this.configFilePath = configFilePath; }
+
+    /**
+     *
+     * @return
+     */
+    public String getConfigFilePath() { return this.configFilePath; }
+
+    /**
+     *
      * @return @throws ConfigException
      */
     @Override
@@ -139,7 +147,8 @@ public class TestConfig implements Configamajig {
         if (o instanceof TestConfig) {
             TestConfig cs = (TestConfig) o;
 
-            equals = cs.getPortName().equals(this.getPortName());
+            equals = cs.getConfigFilePath().equals(this.getConfigFilePath());
+            equals = equals && cs.getPortName().equals(this.getPortName());
             equals = equals && (cs.getPortSpeed() == this.getPortSpeed());
             equals = equals && (cs.getDataBits() == this.getDataBits());
             equals = equals && (cs.getParity() == this.getParity());
@@ -171,6 +180,7 @@ public class TestConfig implements Configamajig {
     public String toString() {
         StringBuilder sb = new StringBuilder();
 
+        sb.append("\nconfigFilePath = ").append(this.configFilePath);
         sb.append("\ndataBits  = ").append(this.dataBits);
         sb.append("\nparity    = ").append(this.parity);
         sb.append("\nportName  = ").append(this.portName);

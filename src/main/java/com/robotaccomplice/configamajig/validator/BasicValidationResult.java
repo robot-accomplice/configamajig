@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Jonthan Machen.
+ * Copyright 2022 Jonthan Machen.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,43 +22,45 @@ import java.util.Optional;
  * @author Jonathan Machen
  */
 public class BasicValidationResult {
-    
+
     private final boolean valid;
-    
+
     /**
      * 
-     * @param valid 
+     * @param valid
      */
     private BasicValidationResult(boolean valid) {
         this.valid = valid;
     }
-    
-    /**
-     * 
-     * @return 
-     */
-    public boolean isValid() { return valid; }
 
     /**
      * 
-     * @return 
+     * @return
+     */
+    public boolean isValid() {
+        return valid;
+    }
+
+    /**
+     * 
+     * @return
      */
     public static BasicValidationResult ok() {
         return new BasicValidationResult(true);
     }
-    
+
     /**
      * 
-     * @return 
+     * @return
      */
     public static BasicValidationResult fail() {
         return new BasicValidationResult(false);
     }
-    
+
     /**
      * 
      * @param field
-     * @return 
+     * @return
      */
     public Optional<String> getFieldNameIfInvalid(String field) {
         return this.valid ? Optional.empty() : Optional.of(field);

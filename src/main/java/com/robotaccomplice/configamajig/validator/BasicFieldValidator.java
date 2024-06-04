@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Jonthan Machen.
+ * Copyright 2022 Jonthan Machen.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,11 +23,10 @@ import java.util.List;
  * @author Jonathan Machen
  */
 public class BasicFieldValidator {
-    
-    
+
     public static final Validation<Object> FIELD_NOT_NULL = BasicValidation.from(s -> s != null);
 
     public static final Validation<String> STRING_NOT_EMPTY = BasicValidation.from(s -> !s.isEmpty());
-    
+
     public static final Validation<List> LIST_NOT_EMPTY = BasicValidation.from(l -> !l.isEmpty());
 }

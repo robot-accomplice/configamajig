@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2019 Jonathan Machen <jon.machen@robotaccomplice.com>.
+ * Copyright 2016-2022 Jonathan Machen <jon.machen@robotaccomplice.com>.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,8 @@ import java.io.File;
 public interface ConfigEventHandler {
 
     /**
-     * Notifies a concrete implementation of the handler that the referenced watched file was modified
+     * Notifies a concrete implementation of the handler that the referenced watched
+     * file was modified
      *
      * @param file the file to watch
      */

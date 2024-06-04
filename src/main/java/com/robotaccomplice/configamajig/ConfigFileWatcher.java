@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2019 Jonathan Machen <jon.machen@robotaccomplice.com>.
+ * Copyright 2016-2022 Jonathan Machen <jon.machen@robotaccomplice.com>.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit;
  * specified ConfigEventHandler
  *
  * @param <T> The class of the concrete implementation of the Configamajig
- * interface
+ *            interface
  *
  * @author Jonathan Machen {@literal <jon.machen@robotaccomplice.com>}
  */
@@ -49,12 +49,13 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
     /**
      * Instantiates a new instance of ConfigFileWatcher
      *
-     * @param file The file to watch
-     * @param configEventHandler The event handler that will be notified when a 
-     * change is detected
-     * @param interval The frequency (in milliseconds) to check for file changes
+     * @param file               The file to watch
+     * @param configEventHandler The event handler that will be notified when a
+     *                           change is detected
+     * @param interval           The frequency (in milliseconds) to check for file
+     *                           changes
      */
-    public ConfigFileWatcher(File file, ConfigEventHandler configEventHandler, 
+    public ConfigFileWatcher(File file, ConfigEventHandler configEventHandler,
             int interval) {
         this.file = file;
         this.configEventHandler = configEventHandler;
@@ -65,9 +66,9 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
      * Instantiates a new instance of ConfigFileWatcher using the default
      * interval of 1 minute
      *
-     * @param file The file to watch
-     * @param configEventHandler The event handler that will be notified when a 
-     * change is detected
+     * @param file               The file to watch
+     * @param configEventHandler The event handler that will be notified when a
+     *                           change is detected
      */
     public ConfigFileWatcher(File file, ConfigEventHandler configEventHandler) {
         this(file, configEventHandler, DEFAULT_INTERVAL);
@@ -105,14 +106,13 @@ public class ConfigFileWatcher<T extends Configamajig> implements Runnable, Auto
                             }
 
                             @SuppressWarnings("unchecked") // can only ever be Path
-                            WatchEvent<Path> ev = (WatchEvent<Path>)event;
+                            WatchEvent<Path> ev = (WatchEvent<Path>) event;
                             Path dir = (Path) wKey.watchable();
                             Path filename = dir.resolve(ev.context());
 
                             if (filename.toRealPath().equals(p.toRealPath())) {
                                 this.configEventHandler.configModified(
-                                        filename.toFile()
-                                );
+                                        filename.toFile());
                             }
                         }
 
