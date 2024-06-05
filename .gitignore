@@ -7,4 +7,9 @@ target
 /test.yml
 /test.xml
 /test.json
+/unit_test.yaml
+/unit_test.yml
+/unit_test.xml
+/unit_test.json
+
 .idea
